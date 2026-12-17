@@ -224,6 +224,7 @@ h1 {
 .call-row .btn { font-size: 16px; padding: 0 10px; min-height: 54px; }
 .call-row .btn svg { width: 18px; height: 18px; }
 @media (max-width: 380px) { .call-row { grid-template-columns: minmax(0, 1fr); } }
+.call-row .btn:only-child, .c-num:only-child { grid-column: 1 / -1; }
 .foot .title { margin-top: 4px; }
 .contact { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .contact-2 { margin-top: 10px; }

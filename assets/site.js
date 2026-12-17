@@ -13,7 +13,7 @@
   $("callRow").innerHTML = ph.map((n) => `<a class="btn btn-call" href="${tel(n)}">${icoCall}${n.show}</a>`).join("");
   $("contact").innerHTML = ph.map((n, i) => `
     <div class="c-num">
-      <small>Number ${i + 1} · Call &amp; WhatsApp</small>
+      <small>${ph.length > 1 ? `Number ${i + 1} · ` : ""}Call &amp; WhatsApp</small>
       <b>${n.show}</b>
       <div class="c-btns">
         <a class="mini mini-call" href="${tel(n)}">${icoCall}Call</a>

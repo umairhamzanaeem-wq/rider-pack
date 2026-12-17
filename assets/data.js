@@ -7,10 +7,8 @@
 window.SITE = {
   brand: "Rider Pack",
   currency: "Rs.",
-  // Phone numbers (both work for normal calls AND WhatsApp).
-  // The first number gets the WhatsApp orders.
+  // Phone number (used for normal calls AND WhatsApp orders).
   phones: [
-    { show: "0302 4411688", intl: "923024411688" },
     { show: "0320 5919194", intl: "923205919194" }
   ],
   email: "umairhamzanaeem@gmail.com",
