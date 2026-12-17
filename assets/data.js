@@ -5,7 +5,7 @@
    ================================================================== */
 
 window.SITE = {
-  brand: "Rider Pack",
+  brand: "BagPro",
   currency: "Rs.",
   // Phone number (used for normal calls AND WhatsApp orders).
   phones: [

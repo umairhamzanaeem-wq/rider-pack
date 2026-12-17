@@ -113,7 +113,7 @@
     document.querySelectorAll(".t-cell").forEach((c) =>
       c.classList.toggle("active", c.dataset.fabric === sel.fabric && c.dataset.size === sel.size));
 
-    const msg = `Hi Rider Pack, I want to order:\n\n${P.name}\nFabric: ${fabric}\nSize: ${size.label} (${size.note})\nColour: ${isCustom ? `Custom colour ${custom.hex.toUpperCase()}${custom.note ? ` – ${custom.note}` : ""}` : sel.color}\nPrice: ${fmt(price)}`;
+    const msg = `Hi BagPro, I want to order:\n\n${P.name}\nFabric: ${fabric}\nSize: ${size.label} (${size.note})\nColour: ${isCustom ? `Custom colour ${custom.hex.toUpperCase()}${custom.note ? ` – ${custom.note}` : ""}` : sel.color}\nPrice: ${fmt(price)}`;
     const url = wa(ph[0], msg);
     $("orderBtn").href = url;
     $("barBtn").href = url;
