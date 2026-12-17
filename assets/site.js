@@ -10,7 +10,7 @@
   const wa = (n, text) => `https://wa.me/${n.intl}` + (text ? `?text=${encodeURIComponent(text)}` : "");
   const icoCall = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>';
   document.querySelectorAll("[data-call]").forEach((a) => (a.href = tel(ph[0])));
-  $("callRow").innerHTML = ph.map((n) => `<a class="btn btn-call" href="${tel(n)}">${icoCall}${n.show}</a>`).join("");
+  $("callRow").innerHTML = ph.map((n) => `<a class="btn btn-call" href="${tel(n)}">${icoCall}Call ${n.show}</a>`).join("");
   $("contact").innerHTML = ph.map((n, i) => `
     <div class="c-num">
       <small>${ph.length > 1 ? `Number ${i + 1} · ` : ""}Call &amp; WhatsApp</small>
@@ -20,6 +20,7 @@
         <a class="mini mini-wa" href="${wa(n)}" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>`).join("");
+  document.querySelectorAll("[data-phone]").forEach((el) => (el.textContent = ph[0].show));
   document.querySelectorAll("[data-email]").forEach((a) => (a.href = `mailto:${S.email}`));
   document.querySelectorAll("[data-email-text]").forEach((el) => (el.textContent = S.email));
   document.querySelectorAll("[data-address]").forEach((el) => (el.textContent = S.address));
@@ -31,9 +32,9 @@
   /* ---------- Gallery ---------- */
   const slides = $("slides"), thumbs = $("thumbs");
   slides.innerHTML = P.images.map((im, i) =>
-    `<div class="slide"><img src="${im.src}" alt="${im.alt}" ${i ? 'loading="lazy"' : ""}></div>`).join("");
+    `<div class="slide"><picture>${im.fast ? `<source type="image/webp" srcset="${im.fast}-640.webp 640w, ${im.fast}-960.webp 960w" sizes="(max-width: 860px) 100vw, 560px">` : ""}<img ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" src="${im.src}" alt="${im.alt}"></picture></div>`).join("");
   thumbs.innerHTML = P.images.map((im, i) =>
-    `<button class="thumb" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${im.src}" alt=""></button>`).join("");
+    `<button class="thumb" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${im.fast ? im.fast + "-thumb.webp" : im.src}" alt="" width="72" height="72"></button>`).join("");
   let current = 0;
   const go = (i) => {
     i = Math.max(0, Math.min(P.images.length - 1, i));
@@ -54,7 +55,7 @@
     if (e.key === "ArrowRight") go(current + 1);
     if (e.key === "ArrowLeft") go(current - 1);
   });
-  if (P.images.length < 2) { $("prev").hidden = $("next").hidden = true; thumbs.hidden = true; document.querySelector(".swipe-hint").hidden = true; }
+  if (P.images.length < 2) { $("prev").hidden = $("next").hidden = true; thumbs.hidden = true; }
   syncGallery();
 
   /* ---------- Options ---------- */
@@ -95,13 +96,9 @@
     $("customSwatch").style.background = custom.hex;
     $("customHex").textContent = custom.hex.toUpperCase();
 
-    const priceEl = $("price");
-    if (priceEl.textContent !== fmt(price)) {
-      priceEl.textContent = fmt(price);
-      priceEl.classList.remove("bump"); void priceEl.offsetWidth; priceEl.classList.add("bump");
-    }
+    $("price").textContent = fmt(price);
     $("priceSub").textContent = desc;
-    $("colorName").textContent = `· ${isCustom ? "Custom" : sel.color}`;
+    $("colorName").textContent = isCustom ? "Custom" : sel.color;
     $("summary").textContent = desc;
     $("summaryPrice").textContent = fmt(price);
     $("barPrice").textContent = fmt(price);
@@ -133,19 +130,12 @@
     const c = e.target.closest(".t-cell");
     if (c) {
       sel.fabric = c.dataset.fabric; sel.size = c.dataset.size; update();
-      document.querySelector(".price-box").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("orderBox").scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
 
-  /* ---------- Sticky bar: show on mobile when the main order button is off-screen ---------- */
-  const bar = $("bar");
-  const syncBar = () => {
-    const r = $("orderBox").getBoundingClientRect();
-    const visible = r.top < innerHeight && r.bottom > 0;
-    bar.classList.toggle("show", !visible && window.scrollY > 200);
-  };
-  window.addEventListener("scroll", syncBar, { passive: true });
-  window.addEventListener("resize", syncBar);
+  /* ---------- Sticky bar: shown on phones whenever the main order card is off-screen ---------- */
+  new IntersectionObserver(([e]) => $("bar").classList.toggle("show", !e.isIntersecting)).observe($("orderBox"));
 
   update();
 })();
