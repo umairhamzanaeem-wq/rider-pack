@@ -35,7 +35,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Top bar ---------- */
 .top { position: sticky; top: 0; z-index: 30; background: rgba(247,247,245,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .top-in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.logo img { height: 50px; width: auto; }
+.logo img { height: 60px; width: auto; }
 .top-call {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px;
   border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px;
@@ -192,7 +192,7 @@ h1 {
 
 /* ---------- Footer ---------- */
 .foot { margin-top: 64px; padding: 40px 0 120px; border-top: 1px solid var(--line); background: var(--surface); }
-.foot-logo { height: 64px; width: auto; margin-bottom: 20px; }
+.foot-logo { height: 110px; width: auto; margin-bottom: 20px; }
 .contact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .c-row { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--bg); min-width: 0; }
 .c-row small { display: block; font-size: 13px; color: var(--ink-3); }
