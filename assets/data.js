@@ -9,7 +9,7 @@ window.SITE = {
   currency: "Rs.",
   // Phone number (used for normal calls AND WhatsApp orders).
   phones: [
-    { show: "0320 5919194", intl: "923205919194" }
+    { show: "03104525194", intl: "923104525194" }
   ],
   email: "umairhamzanaeem@gmail.com",
   address: "Lahore, Pakistan",
