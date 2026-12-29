@@ -41,15 +41,22 @@
       ${line("M274 40v-6a36 20 0 0 1 72 0v6", 10)}`,
 
     office: (F) => `
-      ${line("M254 52V30a10 10 0 0 1 10-10h60a10 10 0 0 1 10 10V52", 12)}
-      <path d="M170 70L204 42H438L404 70Z" fill="${LIGHT}"/>
-      <path d="M404 70L438 42V242L404 274Z" fill="${SIDE}"/>
-      <rect x="166" y="70" width="238" height="204" rx="10" fill="${F}"/>
-      <path d="M166 90V80a10 10 0 0 1 10-10H404V90Z" fill="${NAVY}"/>
-      <path d="M404 70L438 42V62L404 90Z" fill="${NAVY}"/>
-      <rect x="188" y="80" width="24" height="24" rx="5" fill="${LIGHT}" stroke="${NAVY}" stroke-width="4"/>
-      <rect x="356" y="80" width="24" height="24" rx="5" fill="${LIGHT}" stroke="${NAVY}" stroke-width="4"/>
-      ${stitch("M222 86H346")}`,
+      <rect x="238" y="68" width="16" height="16" rx="4" fill="${NAVY}"/>
+      <rect x="312" y="68" width="16" height="16" rx="4" fill="${NAVY}"/>
+      ${line("M246 76V54a14 14 0 0 1 14-14h46a14 14 0 0 1 14 14V76", 14)}
+      <rect x="148" y="82" width="268" height="194" rx="18" fill="${F}"/>
+      <path d="M148 258H416v0a18 18 0 0 1-18 18H166a18 18 0 0 1-18-18Z" fill="${SIDE}" opacity=".55"/>
+      <path d="M148 112H416" stroke="${SIDE}" stroke-width="4"/>
+      ${stitch("M160 120H404")}
+      <path d="M148 100a18 18 0 0 1 18-18H398a18 18 0 0 1 18 18v6H148Z" fill="#fff" opacity=".14"/>
+      <rect x="166" y="100" width="32" height="26" rx="6" fill="${LIGHT}" stroke="${NAVY}" stroke-width="4"/>
+      <rect x="366" y="100" width="32" height="26" rx="6" fill="${LIGHT}" stroke="${NAVY}" stroke-width="4"/>
+      <rect x="179" y="108" width="6" height="10" rx="3" fill="${NAVY}"/>
+      <rect x="379" y="108" width="6" height="10" rx="3" fill="${NAVY}"/>
+      ${line("M150 250v8a16 16 0 0 0 16 16h10", 6)}
+      ${line("M414 250v8a16 16 0 0 1-16 16h-10", 6)}
+      <rect x="180" y="274" width="22" height="7" rx="3" fill="${NAVY}"/>
+      <rect x="362" y="274" width="22" height="7" rx="3" fill="${NAVY}"/>`,
 
     school: (F) => `
       ${line("M182 128C150 150 150 232 178 262", 13)}
@@ -96,7 +103,7 @@
 
   /* Where the "A" (or a shop name) sits on each bag: centre x, centre y, max width */
   const SPOT = {
-    delivery: [280, 180, 190], office: [285, 184, 196], school: [283, 178, 188],
+    delivery: [280, 180, 190], office: [282, 196, 200], school: [283, 178, 188],
     laptop: [283, 182, 196], travel: [284, 182, 196], tote: [283, 184, 196]
   };
 

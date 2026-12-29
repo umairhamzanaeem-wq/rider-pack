@@ -126,7 +126,6 @@ h1, h2, h3, .title { font-family: var(--display); font-weight: 800; letter-spaci
 
 /* Bag stage */
 .stage { position: relative; display: grid; place-items: center; perspective: 900px; padding: 10px 0 0; }
-.stage-ring { position: absolute; width: min(440px, 88%); aspect-ratio: 1; border-radius: 50%; top: 2%; background: radial-gradient(circle, rgba(251, 177, 72, .18), rgba(251, 125, 23, .06) 55%, transparent 70%); border: 2px dashed rgba(251, 177, 72, .22); animation: spin 40s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .stage-art { position: relative; display: block; width: min(380px, 78%); aspect-ratio: 310 / 284; padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .4s var(--ease); -webkit-tap-highlight-color: transparent; }
 .stage-art:focus-visible { outline-offset: 10px; border-radius: 20px; }
@@ -142,7 +141,7 @@ h1, h2, h3, .title { font-family: var(--display); font-weight: 800; letter-spaci
 .stage-go { margin-top: 16px; font-weight: 700; color: var(--light); font-size: 16px; display: inline-flex; gap: 6px; }
 .stage-go span { transition: transform .2s; }
 .stage-go:hover span { transform: translateX(4px); }
-.st-bag { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transform: translateY(-60px) scale(.7) rotate(-10deg); filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .35)); transition: opacity .3s, transform .7s var(--spring); }
+.st-bag { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transform: translateY(-60px) scale(.7) rotate(-10deg); filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 30px 30px rgba(0, 0, 0, .4)); transition: opacity .3s, transform .7s var(--spring); }
 .st-bag.on { opacity: 1; transform: none; animation: float 4s ease-in-out .7s infinite; }
 @keyframes float { 50% { transform: translateY(-10px); } }
 .stage-label { display: flex; align-items: center; gap: 12px; margin-top: 26px; font-family: var(--display); font-size: 22px; }
@@ -160,8 +159,7 @@ h1, h2, h3, .title { font-family: var(--display); font-weight: 800; letter-spaci
   .hero-copy { order: 2; }
   .stage { order: 1; }
   .stage-art { width: min(260px, 64%); }
-  .stage-ring { width: min(300px, 76%); }
-  .hero-cta, .hero-facts { justify-content: center; }
+    .hero-cta, .hero-facts { justify-content: center; }
   .hero-lead { margin-left: auto; margin-right: auto; }
   .stage-label { font-size: 19px; margin-top: 14px; }
 }
