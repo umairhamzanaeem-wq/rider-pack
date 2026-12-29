@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/custom-tote-bags-bulk", "destination": "/", "permanent": true },
+    { "source": "/custom-tote-bags-bulk/", "destination": "/", "permanent": true },
+    { "source": "/laptop-bags-wholesale", "destination": "/", "permanent": true },
+    { "source": "/laptop-bags-wholesale/", "destination": "/", "permanent": true },
+    { "source": "/school-bags-manufacturer", "destination": "/", "permanent": true },
+    { "source": "/school-bags-manufacturer/", "destination": "/", "permanent": true }
+  ]
+}
