@@ -11,7 +11,7 @@ window.SITE = {
   phones: [
     { show: "03104525194", intl: "923104525194" }
   ],
-  email: "umairhamzanaeem@gmail.com",
+  email: "info@bagspro.online",
   address: "Worldwide"   // shown in the footer under "We deliver"
 };
 
