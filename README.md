@@ -1,6 +1,6 @@
 # BagsPro
 
-One-page website for BagsPro bags (Lahore).
+One-page website for BagsPro bags.
 
 - Open `index.html` in a browser to view. No build step.
 - Edit prices, phone number, colours, photos and the bag range in `assets/data.js`.

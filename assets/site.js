@@ -115,7 +115,7 @@
   }
 
   /* ---------- Ticker ---------- */
-  const tick = R.map((r) => r.name).concat(["Any colour", "Your shop's name", "Made to order", "Order on WhatsApp", "Lahore, Pakistan"]);
+  const tick = R.map((r) => r.name).concat(["Any colour", "Your shop's name", "Made to order", "Order on WhatsApp", "Worldwide delivery"]);
   const tickHtml = tick.map((t) => `<span>${esc(t)}</span><i></i>`).join("");
   $("ticker").innerHTML = tickHtml + tickHtml;
 

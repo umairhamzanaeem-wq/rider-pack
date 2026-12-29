@@ -12,7 +12,7 @@ window.SITE = {
     { show: "03104525194", intl: "923104525194" }
   ],
   email: "umairhamzanaeem@gmail.com",
-  address: "Lahore, Pakistan"
+  address: "Worldwide"   // shown in the footer under "We deliver"
 };
 
 /* ------------------------------------------------------------------
