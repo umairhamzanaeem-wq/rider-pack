@@ -414,4 +414,8 @@
   window.addEventListener("scroll", syncBar, { passive: true });
 
   update(true);
+
+  /* Deep link from landing pages: /?bag=office#delivery opens the designer on that bag */
+  const want = new URLSearchParams(location.search).get("bag");
+  if (want && R.some((r) => r.art === want)) chooseType(want, location.hash === "#delivery");
 })();
