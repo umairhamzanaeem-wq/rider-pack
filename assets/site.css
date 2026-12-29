@@ -496,3 +496,15 @@ h1, h2, h3, .title { font-family: var(--display); font-weight: 800; letter-spaci
   .c3 { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
   .choice { padding: 10px 8px; }
 }
+
+/* ---------- Email ---------- */
+.c-mail { margin-top: 12px; }
+.c-mail b { font-size: 22px; overflow-wrap: anywhere; }
+.mini-mail { background: var(--orange); color: #fff; }
+.contact-1col { grid-template-columns: 1fr; }
+#emailOrderBtn svg { color: var(--orange); width: 18px; height: 18px; }
+.team-cta { display: grid; justify-items: center; gap: 10px; position: relative; }
+.team-mail { color: rgba(255, 255, 255, .75); font-size: 14.5px; }
+.team-mail b { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.team-mail:hover b { color: var(--light); }
+@media (max-width: 560px) { .c-mail b { font-size: 19px; } .team-cta { width: 100%; } }

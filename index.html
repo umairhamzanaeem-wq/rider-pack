@@ -217,6 +217,7 @@
                 </a>
                 <p class="note">Opens WhatsApp with your order already written. Just press send.</p>
                 <div class="call-row" id="callRow"></div>
+                <a class="btn btn-call" id="emailOrderBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email your order</a>
               </div>
             </div>
           </div>
@@ -261,7 +262,10 @@
           <h2 class="title">Bags for your whole team?</h2>
           <p>Restaurants, shops and delivery companies: send us how many bags you need and your logo. We'll confirm the price on WhatsApp.</p>
         </div>
-        <a class="btn btn-orange" id="teamBtn" target="_blank" rel="noopener">Ask for a team order</a>
+        <div class="team-cta">
+          <a class="btn btn-orange" id="teamBtn" target="_blank" rel="noopener">Ask for a team order</a>
+          <a class="team-mail" id="teamMail">or email <b data-email-text></b></a>
+        </div>
       </div>
     </section>
   </main>
@@ -272,12 +276,18 @@
         <div>
           <div class="foot-logo" id="footLogo"><img src="images/logo.png" alt="BagsPro" width="220" height="48" loading="lazy"></div>
           <h2 class="title">Contact us</h2>
-          <p class="lead">Call or WhatsApp us. We reply fast.</p>
+          <p class="lead">Call, WhatsApp or email us.</p>
         </div>
         <div>
           <div class="contact" id="contact"></div>
-          <div class="contact contact-2">
-            <a data-email class="c-row"><small>Email</small><b data-email-text></b></a>
+          <div class="c-num c-mail">
+            <small>Email</small>
+            <b data-email-text></b>
+            <div class="c-btns">
+              <a class="mini mini-mail" data-email><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email us</a>
+            </div>
+          </div>
+          <div class="contact contact-2 contact-1col">
             <div class="c-row"><small>We deliver</small><b data-address></b></div>
           </div>
         </div>

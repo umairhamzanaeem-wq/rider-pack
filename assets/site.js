@@ -31,7 +31,10 @@
   document.querySelectorAll("[data-email-text]").forEach((el) => (el.textContent = S.email));
   document.querySelectorAll("[data-address]").forEach((el) => (el.textContent = S.address));
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
-  $("teamBtn").href = wa(ph[0], `Hi ${S.brand}, I want bags for my team.\n\nBag type: \nHow many: \nColour: \n\nI will send my logo here.`);
+  const teamMsg = `Hi ${S.brand}, I want bags for my team.\n\nBag type: \nHow many: \nColour: \n\nI will send my logo here.`;
+  const mailto = (subject, body) => `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  $("teamBtn").href = wa(ph[0], teamMsg);
+  $("teamMail").href = mailto(`Team order – ${S.brand}`, teamMsg);
 
   /* ---------- Colour helpers ---------- */
   const isLight = (hex) => ART.lum(hex) > 170;
@@ -348,6 +351,7 @@
     const url = wa(ph[0], lines.join("\n"));
     $("orderBtn").href = url;
     $("barBtn").href = url;
+    $("emailOrderBtn").href = mailto(`Order – ${bagName} x ${qty}`, lines.join("\n"));
   }
 
   document.addEventListener("click", (e) => {
