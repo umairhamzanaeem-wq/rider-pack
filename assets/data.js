@@ -27,7 +27,11 @@ window.RANGE = [
   { art: "delivery", name: "Delivery bags",
     text: "Insulated food delivery backpacks in 2 sizes and 3 fabrics. Any colour, with your shop's name." },
   { art: "pouch",    name: "Pouch bags",    word: "riders",
-    text: "Like our delivery bag, but flatter. Any colour, with your shop's name." },
+    text: "Like our delivery bag, but flatter. Any colour, with your shop's name.",
+    // Real photos of this bag. They show under "Photos" when this bag is chosen.
+    images: [
+      { src: "images/pouch-1.jpg", fast: "images/pouch-1", alt: "Black pouch bag with carry handles and a clear pocket on top" }
+    ] },
   { art: "bucket",   name: "Bucket bags",   word: "restaurants",
     text: "Like our delivery bag, but it opens on top. Any colour, with your shop's name." }
 ];

@@ -131,28 +131,50 @@
   }
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
 
-  /* ---------- Gallery (real delivery bag photos) ---------- */
+  /* ---------- Gallery (real bag photos; each bag can have its own) ---------- */
   const slides = $("slides"), thumbs = $("thumbs");
-  slides.innerHTML = P.images.map((im) =>
-    `<div class="slide"><picture>${im.fast ? `<source type="image/webp" srcset="${im.fast}-640.webp 640w, ${im.fast}-960.webp 960w" sizes="(max-width: 860px) 100vw, 560px">` : ""}<img loading="lazy" decoding="async" src="${im.src}" alt="${esc(im.alt)}"></picture></div>`).join("");
-  thumbs.innerHTML = P.images.map((im, i) =>
-    `<button class="thumb" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${im.fast ? im.fast + "-thumb.webp" : im.src}" alt="" width="72" height="72" loading="lazy"></button>`).join("");
-  let current = 0;
-  const go = (i) => { i = Math.max(0, Math.min(P.images.length - 1, i)); slides.scrollTo({ left: i * slides.clientWidth }); };
+  let G = [], current = 0;
+  function drawGallery(images) {
+    if (images === G) return;
+    G = images; current = 0;
+    slides.innerHTML = G.map((im) =>
+      `<div class="slide"><picture>${im.fast ? `<source type="image/webp" srcset="${im.fast}-640.webp 640w, ${im.fast}-960.webp 960w" sizes="(max-width: 860px) 100vw, 560px">` : ""}<img loading="lazy" decoding="async" src="${im.src}" alt="${esc(im.alt)}"></picture></div>`).join("");
+    thumbs.innerHTML = G.map((im, i) =>
+      `<button class="thumb" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${im.fast ? im.fast + "-thumb.webp" : im.src}" alt="" width="72" height="72" loading="lazy"></button>`).join("");
+    slides.scrollLeft = 0;
+    $("prev").hidden = $("next").hidden = thumbs.hidden = G.length < 2;
+    syncGallery();
+  }
+  const go = (i) => { i = Math.max(0, Math.min(G.length - 1, i)); slides.scrollTo({ left: i * slides.clientWidth }); };
   function syncGallery() {
-    if (!slides.clientWidth) return;
+    if (!slides.clientWidth || !G.length) return;
     current = Math.round(slides.scrollLeft / slides.clientWidth);
-    $("counter").textContent = `${current + 1} / ${P.images.length}`;
+    $("counter").textContent = `${current + 1} / ${G.length}`;
     thumbs.querySelectorAll(".thumb").forEach((t, i) => t.classList.toggle("active", i === current));
     $("prev").disabled = current === 0;
-    $("next").disabled = current === P.images.length - 1;
+    $("next").disabled = current === G.length - 1;
   }
   slides.addEventListener("scroll", () => requestAnimationFrame(syncGallery), { passive: true });
   thumbs.addEventListener("click", (e) => { const t = e.target.closest(".thumb"); if (t) go(+t.dataset.i); });
   $("prev").addEventListener("click", () => go(current - 1));
   $("next").addEventListener("click", () => go(current + 1));
   slides.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(current + 1); if (e.key === "ArrowLeft") go(current - 1); });
-  if (P.images.length < 2) { $("prev").hidden = $("next").hidden = true; thumbs.hidden = true; }
+  drawGallery(P.images);
+
+  /* ---------- Front page photo wall (every real photo; tap to see it bigger) ---------- */
+  const shots = [
+    ...P.images.map((im) => ({ ...im, label: "Delivery bag" })),
+    ...R.flatMap((r) => (r.images || []).map((im) => ({ ...im, label: r.name.replace(/s$/, "") })))
+  ];
+  $("shots").innerHTML = shots.map((im, i) =>
+    `<button class="shot" data-i="${i}" data-reveal><picture>${im.fast ? `<source type="image/webp" srcset="${im.fast}-640.webp 640w, ${im.fast}-960.webp 960w" sizes="(max-width: 560px) 50vw, 380px">` : ""}<img loading="lazy" decoding="async" src="${im.src}" alt="${esc(im.alt)}"></picture><span>${esc(im.label)}</span></button>`).join("");
+  $("shots").addEventListener("click", (e) => {
+    const b = e.target.closest(".shot"); if (!b) return;
+    const im = shots[+b.dataset.i];
+    $("zoomImg").src = im.src; $("zoomImg").alt = im.alt;
+    $("zoom").showModal();
+  });
+  $("zoom").addEventListener("click", () => $("zoom").close());
 
   /* ---------- Options ---------- */
   function drawTypes() {
@@ -278,8 +300,10 @@
     $("pName").textContent = bagName;
     $("pTagline").textContent = isDelivery ? P.tagline : r.text;
     $("stepFabric").hidden = $("stepSize").hidden = !isDelivery;
-    document.querySelector('.tab[data-tab="photos"]').hidden = !isDelivery;
-    if (!isDelivery && !$("panel-photos").hidden) showTab("preview");
+    const photos = isDelivery ? P.images : (r.images || []);
+    document.querySelector('.tab[data-tab="photos"]').hidden = !photos.length;
+    if (!photos.length && !$("panel-photos").hidden) showTab("preview");
+    if (photos.length) drawGallery(photos);
     let n = 0;
     document.querySelectorAll(".info .step").forEach((st) => { const num = st.querySelector(".n"); if (!st.hidden && num) num.textContent = ++n; });
 
