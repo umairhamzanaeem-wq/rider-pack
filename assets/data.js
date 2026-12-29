@@ -21,19 +21,20 @@ window.SITE = {
    laptop, travel, tote). Delivery bags have a price list (below).
    The others show "Price on WhatsApp" until you add a "price" here,
    e.g.  price: 2500
+   bulk: true  = bulk orders only (shown on the card, the big bag and the order).
    ------------------------------------------------------------------ */
 window.RANGE = [
   { art: "delivery", name: "Delivery bags", word: "delivery",
     text: "Insulated food delivery backpacks. Any colour, with your shop's name." },
-  { art: "office",   name: "Office bags",   word: "the office",
+  { art: "office", bulk: true,   name: "Office bags",   word: "the office",
     text: "Office bags and briefcases, made in your colour." },
-  { art: "school",   name: "School bags",   word: "school",
+  { art: "school", bulk: true,   name: "School bags",   word: "school",
     text: "Backpacks for school and college." },
-  { art: "laptop",   name: "Laptop bags",   word: "your laptop",
+  { art: "laptop", bulk: true,   name: "Laptop bags",   word: "your laptop",
     text: "Laptop bags with a shoulder strap." },
-  { art: "travel",   name: "Travel bags",   word: "travel",
+  { art: "travel", bulk: true,   name: "Travel bags",   word: "travel",
     text: "Trolley bags for trips." },
-  { art: "tote",     name: "Tote bags",     word: "shopping",
+  { art: "tote", bulk: true,     name: "Tote bags",     word: "shopping",
     text: "Tote and shopping bags with your shop's logo." }
 ];
 

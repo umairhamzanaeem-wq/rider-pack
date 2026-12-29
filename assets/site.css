@@ -114,7 +114,7 @@ h1, h2, h3, .title { font-family: var(--display); font-weight: 800; letter-spaci
 .hero-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; min-height: min(640px, calc(100svh - 72px)); padding-top: 48px; padding-bottom: 56px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--light); }
 .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--light); box-shadow: 0 0 0 4px rgba(251, 177, 72, .25); }
-.hero h1 { font-size: clamp(42px, 6.4vw, 76px); }
+
 .swap { display: inline-block; color: var(--orange-2); background: linear-gradient(90deg, #FF9124, var(--orange)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: .04em; }
 .swap.in { animation: wordIn .5s var(--spring); }
 @keyframes wordIn { from { opacity: 0; transform: translateY(.4em) rotate(-3deg); } }
@@ -490,7 +490,7 @@ h1, h2, h3, .title { font-family: var(--display); font-weight: 800; letter-spaci
 @media (max-width: 360px) {
   .logo { width: 150px; }
   .top-call { padding: 0 14px; }
-  .hero h1 { font-size: 38px; }
+
   .colors { gap: 9px; }
   .t-cell { font-size: 14px; }
   .c3 { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
@@ -508,3 +508,22 @@ h1, h2, h3, .title { font-family: var(--display); font-weight: 800; letter-spaci
 .team-mail b { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .team-mail:hover b { color: var(--light); }
 @media (max-width: 560px) { .c-mail b { font-size: 19px; } .team-cta { width: 100%; } }
+
+/* ---------- SEO hero + bulk ---------- */
+h1.eyebrow { font-family: var(--font); font-weight: 700; font-size: 14px; line-height: 1.3; letter-spacing: .04em; text-wrap: initial; }
+.hero-title { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: -.025em; line-height: 1.08; font-size: clamp(42px, 6.4vw, 76px); }
+@media (max-width: 360px) { .hero-title { font-size: 38px; } }
+@media (max-width: 560px) { h1.eyebrow { font-size: 12px; padding: 6px 12px; } }
+.pill-bulk { background: #E8ECF7; color: var(--navy); }
+.bulk-note { margin: -4px 0 12px; padding: 10px 12px; border-radius: 12px; background: #E8ECF7; color: var(--navy); font-size: 14.5px; font-weight: 600; }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; gap: 10px; max-width: 860px; }
+.faq-item { border-radius: var(--radius); background: var(--soft); padding: 0 20px; transition: background .2s; }
+.faq-item[open] { background: var(--orange-soft); }
+.faq-item summary { list-style: none; cursor: pointer; padding: 18px 32px 18px 0; position: relative; font-family: var(--display); font-weight: 700; font-size: 17px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 8px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 18px; line-height: 1; transition: transform .25s var(--spring); }
+.faq-item[open] summary::after { content: "−"; background: var(--orange); }
+.faq-item p { margin: 0 0 18px; color: var(--ink-2); }
+@media (max-width: 560px) { .faq-item { padding: 0 16px; } .faq-item summary { font-size: 15.5px; } }

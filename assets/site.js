@@ -70,6 +70,8 @@
     document.querySelectorAll(".st-bag").forEach((s, k) => s.classList.toggle("on", k === bagIndex));
     document.querySelectorAll(".sd").forEach((d, k) => { d.classList.toggle("on", k === bagIndex); d.setAttribute("aria-selected", k === bagIndex); });
     $("stageName").textContent = r.name;
+    $("stagePill").textContent = r.bulk ? "Bulk orders" : "Available now";
+    $("stagePill").className = "pill " + (r.bulk ? "pill-bulk" : "pill-on");
     $("stageGo").firstChild.textContent = `Design this ${r.name.toLowerCase().replace(/s$/, "")} `;
     const w = $("heroWord");
     w.classList.remove("in"); void w.offsetWidth;
@@ -126,7 +128,7 @@
   $("rangeGrid").innerHTML = R.map((r) => `
     <article class="card" data-type="${r.art}" data-reveal>
       <div class="card-art">${ART.bagMark(r.art)}</div>
-      <span class="pill pill-on">Available now</span>
+      <span class="pill ${r.bulk ? "pill-bulk" : "pill-on"}">${r.bulk ? "Bulk orders only" : "Available now · single or bulk"}</span>
       <h3>${esc(r.name)}</h3>
       <p>${esc(r.text)}</p>
       <a class="card-link" href="#delivery" data-type="${r.art}">Design yours <span aria-hidden="true">→</span></a>
@@ -301,6 +303,7 @@
     const hex = colorHex();
     const colorText = isCustom ? ("Custom" + (custom.note ? ` (${custom.note})` : "")) : sel.color;
     const bagName = isDelivery ? P.name : r.name.replace(/s$/, "");
+    $("bulkNote").hidden = !r.bulk;
     const desc = isDelivery ? `${bagName} · ${fabric} · ${size.label} (${size.note}) · ${colorText}` : `${bagName} · ${colorText}`;
 
     $("pName").textContent = bagName;
@@ -340,7 +343,7 @@
 
     if (redraw !== false) { drawPreview(hex, printText); drawTypes(); }
 
-    const lines = [`Hi ${S.brand}, I want to order:`, "", bagName];
+    const lines = [r.bulk ? `Hi ${S.brand}, I want a bulk order:` : `Hi ${S.brand}, I want to order:`, "", bagName];
     if (isDelivery) lines.push(`Fabric: ${fabric}`, `Size: ${size.label} (${size.note})`);
     lines.push(`Colour: ${isCustom ? `Custom colour ${custom.hex.toUpperCase()}${custom.note ? ` – ${custom.note}` : ""}` : sel.color}`);
     if (printText.trim()) lines.push(`Print on bag: ${printText.trim()}`);
