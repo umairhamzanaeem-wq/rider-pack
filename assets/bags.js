@@ -110,11 +110,26 @@
   let uid = 0;
   const grad = (id, C) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${(C || BRAND).top}"/><stop offset="1" stop-color="${(C || BRAND).bottom}"/></linearGradient>`;
 
-  /* One bag with the white A on it. viewBox crops to the bag. hex = optional bag colour. */
+  /* The full logo drawn inside another drawing (x, y = top-left, w = width). */
+  function logoAt(x, y, w) {
+    const id = "bpg" + (++uid), h = w * 284 / 1310;
+    return `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 1310 284" overflow="visible"><defs>${grad(id)}</defs>
+      <path d="${PATH_B_GS}" fill="${NAVY}" fill-rule="evenodd"/>
+      <path d="${PATH_PRO}" fill="#F45200" fill-rule="evenodd"/>
+      ${BAGS.delivery(`url(#${id})`)}
+      <path d="${PATH_A}" fill="#fff" fill-rule="evenodd"/></svg>`;
+  }
+
+  /* A sample bag with the BagsPro logo on a white label. viewBox crops to the bag. hex = optional bag colour. */
   function bagMark(type, cls, hex) {
     const id = "bpg" + (++uid), C = palette(hex);
-    const aFill = hex && lum(hex) > 190 ? NAVY : "#fff";
-    return `<svg class="${cls || ""}" viewBox="140 0 310 284" aria-hidden="true"><defs>${grad(id, C)}</defs>${makeBags(C)[type](`url(#${id})`)}<path d="${PATH_A}" fill="${aFill}" fill-rule="evenodd"/></svg>`;
+    const [cx, cy, mw] = SPOT[type] || SPOT.delivery;
+    const lw = mw - 6, lh = 62, lx = cx - lw / 2, ly = cy - lh / 2 + 6;
+    const label = `<rect x="${lx + 2}" y="${ly + 4}" width="${lw}" height="${lh}" rx="12" fill="#000" opacity=".18"/>
+      <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="12" fill="#fff"/>
+      <rect x="${lx + 5}" y="${ly + 5}" width="${lw - 10}" height="${lh - 10}" rx="8" fill="none" stroke="${C.navy}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 4"/>
+      ${logoAt(lx + 14, ly + lh / 2 - ((lw - 28) * 284 / 1310) / 2 + 2, lw - 28)}`;
+    return `<svg class="${cls || ""}" viewBox="140 0 310 284" aria-hidden="true"><defs>${grad(id, C)}</defs>${makeBags(C)[type](`url(#${id})`)}${label}</svg>`;
   }
 
   /* A bag in any colour with the shop's name (or a "your logo" box) on it. Returns the inside of an <svg>. */
