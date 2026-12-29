@@ -1,21 +1,44 @@
 /* ==================================================================
    EDIT YOUR WEBSITE HERE
-   Everything the customer sees (contact, photos, prices, colours)
+   Everything the customer sees (contact, bags, photos, prices, colours)
    comes from this one file. Change a value, save, refresh the page.
    ================================================================== */
 
 window.SITE = {
-  brand: "BagPro",
+  brand: "BagsPro",
   currency: "Rs.",
   // Phone number (used for normal calls AND WhatsApp orders).
   phones: [
     { show: "03104525194", intl: "923104525194" }
   ],
   email: "umairhamzanaeem@gmail.com",
-  address: "Lahore, Pakistan",
-  logo: "images/logo.png"
+  address: "Lahore, Pakistan"
 };
 
+/* ------------------------------------------------------------------
+   BAG RANGE
+   Every kind of bag. "art" picks the drawing (delivery, office, school,
+   laptop, travel, tote). status: "available" or "soon".
+   When a new bag is ready, change its status to "available".
+   ------------------------------------------------------------------ */
+window.RANGE = [
+  { art: "delivery", name: "Delivery bags", status: "available",
+    text: "Insulated food delivery backpacks. Any colour, with your shop's name." },
+  { art: "office",   name: "Office bags",   status: "soon",
+    text: "Office bags and briefcases. Tell us what you need." },
+  { art: "school",   name: "School bags",   status: "soon",
+    text: "Backpacks for school and college." },
+  { art: "laptop",   name: "Laptop bags",   status: "soon",
+    text: "Laptop bags with a shoulder strap." },
+  { art: "travel",   name: "Travel bags",   status: "soon",
+    text: "Trolley bags for trips." },
+  { art: "tote",     name: "Tote bags",     status: "soon",
+    text: "Tote and shopping bags with your shop's logo." }
+];
+
+/* ------------------------------------------------------------------
+   DELIVERY BAG (the bag you can order now)
+   ------------------------------------------------------------------ */
 window.PRODUCT = {
   name: "Delivery Bag",
   tagline: "Insulated food delivery backpack. Made to order in any colour.",
@@ -23,7 +46,7 @@ window.PRODUCT = {
   // Photos, in order. The first one is the cover.
   // "fast" points to small, quick-loading copies (photo-1-640.webp, photo-1-960.webp,
   // photo-1-thumb.webp). If you replace a photo, delete its "fast" part and the new
-  // photo will show. For the cover, also delete the "Cover photo" line in index.html.
+  // photo will show.
   images: [
     { src: "images/photo-1.jpg", fast: "images/photo-1", alt: "Blue delivery bag, front view with zip pocket" },
     { src: "images/photo-2.jpg", fast: "images/photo-2", alt: "Delivery bag with space for your logo" },
@@ -48,7 +71,7 @@ window.PRODUCT = {
     tarpol:    { large: 4500, small: 4000 }
   },
 
-  defaultColor: "Blue",          // colour selected when the page opens
+  defaultColor: "Orange",        // colour selected when the page opens
   colors: [
     { name: "Red",    hex: "#D91414" },
     { name: "Blue",   hex: "#1F4FD8" },
@@ -63,9 +86,9 @@ window.PRODUCT = {
   ],
 
   features: [
-    { title: "Keeps food hot",   text: "Insulated inside so meals arrive warm." },
-    { title: "Strong straps",    text: "Wide adjustable straps with metal buckles." },
-    { title: "Any colour",       text: "Made to order in the colour you choose." },
-    { title: "Your logo",        text: "Ask us to print your shop's logo on it." }
+    { icon: "heat",   title: "Keeps food hot", text: "Insulated inside so meals arrive warm." },
+    { icon: "straps", title: "Strong straps",  text: "Wide adjustable straps with metal buckles." },
+    { icon: "colour", title: "Any colour",     text: "Made to order in the colour you choose." },
+    { icon: "logo",   title: "Your logo",      text: "Ask us to print your shop's logo on it." }
   ]
 };
