@@ -5,7 +5,9 @@
   const fmt = (n) => `${S.currency} ${Number(n).toLocaleString("en-US")}`;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sel = { fabric: P.fabrics[0].id, size: P.sizes[0].id, color: P.defaultColor || P.colors[0].name };
+  const FONT = "Poppins, system-ui, sans-serif";
+  const sel = { type: R[0].art, fabric: P.fabrics[0].id, size: P.sizes[0].id, color: P.defaultColor || P.colors[0].name };
+  const rangeOf = (t) => R.find((r) => r.art === t) || R[0];
 
   /* ---------- Contact links ---------- */
   const ph = S.phones;
@@ -31,17 +33,31 @@
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   $("teamBtn").href = wa(ph[0], `Hi ${S.brand}, I want bags for my team.\n\nBag type: \nHow many: \nColour: \n\nI will send my logo here.`);
 
-  /* ---------- Living logo + hero stage: the bag in the "A" keeps changing ---------- */
+  /* ---------- Colour helpers ---------- */
+  const isLight = (hex) => ART.lum(hex) > 170;
+  const custom = { hex: $("customColor").value, note: "" };
+  const colorHex = () => (sel.color === "Custom" ? custom.hex : (P.colors.find((c) => c.name === sel.color) || P.colors[0]).hex);
+
+  /* ---------- Living logo + hero stage ---------- */
   const types = R.map((r) => r.art);
-  const words = { delivery: "delivery", office: "the office", school: "school", laptop: "your laptop", travel: "travel", tote: "shopping" };
   $("logo").innerHTML = ART.logo(true);
   $("footLogo").innerHTML = ART.logo(false);
-  $("stageArt").innerHTML = types.map((t, i) => ART.bagMark(t, "st-bag" + (i === 0 ? " on" : ""))).join("");
   $("stageDots").innerHTML = R.map((r, i) =>
     `<button class="sd${i === 0 ? " on" : ""}" role="tab" aria-selected="${i === 0}" data-i="${i}" title="${esc(r.name)}"><span>${esc(r.name)}</span></button>`).join("");
   $("teamArt").innerHTML = ["office", "delivery", "tote"].map((t) => ART.bagMark(t)).join("");
 
+  /* Colour dots under the big bag: the logo orange first, then a few bag colours */
+  let heroHex = null;
+  const heroColors = [{ name: "BagsPro orange", hex: null }].concat(P.colors.filter((c) => ["Red", "Blue", "Black", "Green", "Yellow", "Pink"].includes(c.name)));
+  $("stageColors").innerHTML = heroColors.map((c, i) =>
+    `<button class="sc${i === 0 ? " on" : ""}" data-hex="${c.hex || ""}" data-name="${esc(c.name)}" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="--sw:${c.hex || "linear-gradient(135deg,#FF9124,#F2620A)"}"></button>`).join("");
+
   let bagIndex = 0, timer = null, firstTick = true;
+  function drawStage() {
+    $("stageArt").innerHTML = types.map((t, i) => ART.bagMark(t, "st-bag" + (i === bagIndex ? " on" : ""), heroHex)).join("");
+  }
+  drawStage();
+
   function showBag(i) {
     bagIndex = (i + types.length) % types.length;
     const t = types[bagIndex], r = R[bagIndex];
@@ -51,29 +67,40 @@
     document.querySelectorAll(".st-bag").forEach((s, k) => s.classList.toggle("on", k === bagIndex));
     document.querySelectorAll(".sd").forEach((d, k) => { d.classList.toggle("on", k === bagIndex); d.setAttribute("aria-selected", k === bagIndex); });
     $("stageName").textContent = r.name;
-    const on = r.status === "available";
-    $("stageStatus").textContent = on ? "Available now" : "Coming soon";
-    $("stageStatus").className = "pill " + (on ? "pill-on" : "pill-soon");
+    $("stageGo").firstChild.textContent = `Design this ${r.name.toLowerCase().replace(/s$/, "")} `;
     const w = $("heroWord");
     w.classList.remove("in"); void w.offsetWidth;
-    w.textContent = words[t] || r.name.toLowerCase();
+    w.textContent = r.word || r.name.toLowerCase();
     w.classList.add("in");
   }
+  function stop() { clearInterval(timer); clearTimeout(timer); }
   function play(delay) {
-    clearInterval(timer); clearTimeout(timer);
+    stop();
     if (calm) return;
     timer = setTimeout(() => {
       if (firstTick) { firstTick = false; showBag(bagIndex); }
-      timer = setInterval(() => showBag(bagIndex + 1), 2600);
+      timer = setInterval(() => showBag(bagIndex + 1), 2800);
     }, delay);
   }
-  $("stageDots").addEventListener("click", (e) => {
-    const d = e.target.closest(".sd"); if (!d) return;
-    firstTick = false; showBag(+d.dataset.i); play(7000);
+  const pick = (i, hold) => { firstTick = false; showBag(i); play(hold || 7000); };
+  $("stageDots").addEventListener("click", (e) => { const d = e.target.closest(".sd"); if (d) pick(+d.dataset.i); });
+  $("stageArt").addEventListener("click", () => {
+    const art = $("stageArt");
+    art.classList.remove("squish"); void art.offsetWidth; art.classList.add("squish");
+    pick(bagIndex + 1);
   });
-  $("logo").addEventListener("mouseenter", () => { if (!calm) { firstTick = false; showBag(bagIndex + 1); play(2600); } });
-  document.addEventListener("visibilitychange", () => (document.hidden ? clearInterval(timer) : play(2600)));
-  play(2600);
+  $("stageColors").addEventListener("click", (e) => {
+    const b = e.target.closest(".sc"); if (!b) return;
+    heroHex = b.dataset.hex || null;
+    document.querySelectorAll(".sc").forEach((x) => x.classList.toggle("on", x === b));
+    drawStage();
+    if (heroHex) { sel.color = b.dataset.name; update(true); }
+    play(7000);
+  });
+  $("stageGo").addEventListener("click", (e) => { e.preventDefault(); chooseType(types[bagIndex], true); });
+  $("logo").addEventListener("mouseenter", () => { if (!calm) pick(bagIndex + 1, 2800); });
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play(2800)));
+  play(2800);
 
   /* Tilt the big bag with the mouse */
   const stage = $("stage"), stageArt = $("stageArt");
@@ -81,30 +108,43 @@
     stage.addEventListener("pointermove", (e) => {
       const b = stage.getBoundingClientRect();
       const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      stageArt.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg)`;
+      stageArt.style.setProperty("--ry", `${x * 22}deg`);
+      stageArt.style.setProperty("--rx", `${-y * 16}deg`);
     });
-    stage.addEventListener("pointerleave", () => (stageArt.style.transform = ""));
+    stage.addEventListener("pointerleave", () => { stageArt.style.setProperty("--ry", "0deg"); stageArt.style.setProperty("--rx", "0deg"); });
   }
 
   /* ---------- Ticker ---------- */
-  const tick = ["Parachute", "Rexine", "Tarpol", "Large 17 inch", "Small 15 inch", "Any colour", "Your shop's name", "Order on WhatsApp", "Lahore, Pakistan"];
-  const tickHtml = tick.map((t) => `<span>${t}</span><i></i>`).join("");
+  const tick = R.map((r) => r.name).concat(["Any colour", "Your shop's name", "Made to order", "Order on WhatsApp", "Lahore, Pakistan"]);
+  const tickHtml = tick.map((t) => `<span>${esc(t)}</span><i></i>`).join("");
   $("ticker").innerHTML = tickHtml + tickHtml;
 
-  /* ---------- Range ---------- */
-  $("rangeGrid").innerHTML = R.map((r) => {
-    const on = r.status === "available";
-    const msg = `Hi ${S.brand}, I'm interested in ${r.name.toLowerCase()}. Please tell me more.`;
-    return `<article class="card${on ? " card-on" : ""}" data-reveal>
+  /* ---------- Range cards: hover paints the bag in every colour, click designs it ---------- */
+  $("rangeGrid").innerHTML = R.map((r) => `
+    <article class="card" data-type="${r.art}" data-reveal>
       <div class="card-art">${ART.bagMark(r.art)}</div>
-      <span class="pill ${on ? "pill-on" : "pill-soon"}">${on ? "Available now" : "Coming soon"}</span>
+      <span class="pill pill-on">Available now</span>
       <h3>${esc(r.name)}</h3>
       <p>${esc(r.text)}</p>
-      ${on
-        ? `<a class="card-link" href="#delivery">Design yours <span aria-hidden="true">→</span></a>`
-        : `<a class="card-link" href="${wa(ph[0], msg)}" target="_blank" rel="noopener">Ask on WhatsApp <span aria-hidden="true">→</span></a>`}
-    </article>`;
-  }).join("");
+      <a class="card-link" href="#delivery" data-type="${r.art}">Design yours <span aria-hidden="true">→</span></a>
+    </article>`).join("");
+  document.querySelectorAll(".card").forEach((card) => {
+    let t = null, k = 0;
+    const art = card.querySelector(".card-art");
+    const paint = (hex) => (art.innerHTML = ART.bagMark(card.dataset.type, "", hex));
+    card.addEventListener("pointerenter", (e) => {
+      if (calm || e.pointerType === "touch") return;
+      clearInterval(t);
+      paint(P.colors[k++ % P.colors.length].hex);
+      t = setInterval(() => paint(P.colors[k++ % P.colors.length].hex), 520);
+    });
+    card.addEventListener("pointerleave", () => { clearInterval(t); paint(null); });
+  });
+  $("rangeGrid").addEventListener("click", (e) => {
+    const c = e.target.closest(".card"); if (!c) return;
+    e.preventDefault();
+    chooseType(c.dataset.type, true);
+  });
 
   /* ---------- Tabs (preview / photos) ---------- */
   function showTab(name) {
@@ -115,19 +155,14 @@
   }
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
 
-  /* ---------- Gallery ---------- */
-  $("pName").textContent = P.name;
-  $("pTagline").textContent = P.tagline;
+  /* ---------- Gallery (real delivery bag photos) ---------- */
   const slides = $("slides"), thumbs = $("thumbs");
-  slides.innerHTML = P.images.map((im, i) =>
+  slides.innerHTML = P.images.map((im) =>
     `<div class="slide"><picture>${im.fast ? `<source type="image/webp" srcset="${im.fast}-640.webp 640w, ${im.fast}-960.webp 960w" sizes="(max-width: 860px) 100vw, 560px">` : ""}<img loading="lazy" decoding="async" src="${im.src}" alt="${esc(im.alt)}"></picture></div>`).join("");
   thumbs.innerHTML = P.images.map((im, i) =>
     `<button class="thumb" data-i="${i}" aria-label="Photo ${i + 1}"><img src="${im.fast ? im.fast + "-thumb.webp" : im.src}" alt="" width="72" height="72" loading="lazy"></button>`).join("");
   let current = 0;
-  const go = (i) => {
-    i = Math.max(0, Math.min(P.images.length - 1, i));
-    slides.scrollTo({ left: i * slides.clientWidth });
-  };
+  const go = (i) => { i = Math.max(0, Math.min(P.images.length - 1, i)); slides.scrollTo({ left: i * slides.clientWidth }); };
   function syncGallery() {
     if (!slides.clientWidth) return;
     current = Math.round(slides.scrollLeft / slides.clientWidth);
@@ -140,20 +175,15 @@
   thumbs.addEventListener("click", (e) => { const t = e.target.closest(".thumb"); if (t) go(+t.dataset.i); });
   $("prev").addEventListener("click", () => go(current - 1));
   $("next").addEventListener("click", () => go(current + 1));
-  slides.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") go(current + 1);
-    if (e.key === "ArrowLeft") go(current - 1);
-  });
+  slides.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(current + 1); if (e.key === "ArrowLeft") go(current - 1); });
   if (P.images.length < 2) { $("prev").hidden = $("next").hidden = true; thumbs.hidden = true; }
 
-  /* ---------- Colour helpers ---------- */
-  const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
-  const toHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
-  const mix = (hex, to, k) => { const a = rgb(hex), b = rgb(to); return toHex(a.map((v, i) => v + (b[i] - v) * k)); };
-  const lum = (hex) => { const [r, g, b] = rgb(hex); return (r * 299 + g * 587 + b * 114) / 1000; };
-  const isLight = (hex) => lum(hex) > 170;
-
   /* ---------- Options ---------- */
+  function drawTypes() {
+    const hex = colorHex();
+    $("types").innerHTML = R.map((r) =>
+      `<button type="button" class="type${r.art === sel.type ? " active" : ""}" role="radio" aria-checked="${r.art === sel.type}" data-type="${r.art}">${ART.bagMark(r.art, "", hex)}<span>${esc(r.name.replace(/ bags$/, ""))}</span></button>`).join("");
+  }
   $("fabrics").innerHTML = P.fabrics.map((f) =>
     `<button class="choice" data-group="fabric" data-val="${f.id}" aria-pressed="false"><b>${esc(f.label)}</b><small data-fp="${f.id}"></small></button>`).join("");
   $("sizes").innerHTML = P.sizes.map((s) =>
@@ -161,17 +191,15 @@
   $("colors").innerHTML = P.colors.map((c) =>
     `<button class="color ${isLight(c.hex) ? "light" : ""}" data-group="color" data-val="${esc(c.name)}" aria-pressed="false" aria-label="${esc(c.name)}" title="${esc(c.name)}"><i style="--sw:${c.hex}"></i></button>`).join("");
 
-  /* Price list table */
   $("priceTable").innerHTML =
     `<div class="t-row t-head"><div>Fabric</div>${P.sizes.map((s) => `<div>${esc(s.label)}<small>${esc(s.note)}</small></div>`).join("")}</div>` +
     P.fabrics.map((f) =>
       `<div class="t-row"><div class="t-fab">${esc(f.label)}</div>${P.sizes.map((s) =>
         `<button class="t-cell" data-fabric="${f.id}" data-size="${s.id}">${fmt(P.prices[f.id][s.id])}</button>`).join("")}</div>`).join("");
 
-  /* Features */
   const ico = {
     heat: '<path d="M8 21h8M9 3c0 2-2 3-2 5s2 3 2 5M13 3c0 2-2 3-2 5s2 3 2 5M17 3c0 2-2 3-2 5s2 3 2 5"/>',
-    straps: '<path d="M7 3v18M17 3v18M7 8h10M7 16h10"/><rect x="9" y="11" width="6" height="2" rx="1"/>',
+    made: '<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
     colour: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.5"/><circle cx="12" cy="7.5" r="1.5"/><circle cx="16" cy="10" r="1.5"/><path d="M12 21c-1.5 0-2-1-2-2s1-2 2.5-2H14"/>',
     logo: '<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 6V4h6v2M8 13l2.5-3 2 2.5L14 11l2 2"/>'
   };
@@ -180,9 +208,9 @@
 
   /* ---------- Live bag preview ---------- */
   const pv = $("pvBag");
-  function drawPreview(hex, fabric, size, text) {
-    const front = hex, side = mix(hex, "#000000", 0.32), top = mix(hex, "#ffffff", 0.28);
-    const band = mix(hex, "#0E1B3D", 0.72), ink = isLight(hex) ? "#0E1B3D" : "#FFFFFF";
+  function drawDelivery(hex, fabric, size, text) {
+    const front = hex, side = ART.mix(hex, "#000000", 0.32), top = ART.mix(hex, "#ffffff", 0.28);
+    const band = ART.mix(hex, "#0E1B3D", 0.72), ink = isLight(hex) ? "#0E1B3D" : "#FFFFFF";
     const scale = size === "small" ? 0.86 : 1;
     const t = text.trim();
     const fs = t ? Math.min(44, Math.floor(232 / (t.length * 0.62))) : 0;
@@ -191,6 +219,7 @@
       rexine: `<path d="M84 120h56L92 370H60V150Z" fill="#fff" opacity=".22"/><path d="M160 120h22L130 370h-22Z" fill="#fff" opacity=".14"/>`,
       tarpol: `<rect x="60" y="120" width="250" height="250" rx="10" fill="url(#pvWeave)" opacity=".5"/>`
     }[fabric] || "";
+    pv.setAttribute("viewBox", "0 0 400 400");
     pv.innerHTML = `
       <defs>
         <linearGradient id="pvSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
@@ -203,51 +232,98 @@
         <rect x="60" y="120" width="250" height="250" rx="10" fill="${front}"/>
         <g clip-path="url(#pvFront)">${finish}</g>
         <path d="M60 154V130a10 10 0 0 1 10-10H310V154Z" fill="${band}"/>
-        <path d="M310 120L350 70V104L310 154Z" fill="${mix(band, "#000000", 0.25)}"/>
+        <path d="M310 120L350 70V104L310 154Z" fill="${ART.mix(band, "#000000", 0.25)}"/>
         <path d="M92 112L130 80H336L306 112" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6" opacity=".8"/>
         <path d="M64 147H310L347 99" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6" opacity=".8"/>
         <path d="M196 92v-8a42 24 0 0 1 84 0v8" fill="none" stroke="${band}" stroke-width="12" stroke-linecap="round"/>
         ${t
-          ? `<text x="185" y="${262 + fs * 0.35}" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-weight="800" font-size="${fs}" fill="${ink}" letter-spacing="-.5">${esc(t)}</text>`
+          ? `<text x="185" y="${262 + fs * 0.35}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${fs}" fill="${ink}" letter-spacing="-.5">${esc(t)}</text>`
           : `<rect x="107" y="210" width="156" height="104" rx="12" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-width="3" stroke-dasharray="9 7"/>
-             <text x="185" y="257" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-weight="700" font-size="17" fill="${ink}" fill-opacity=".75">YOUR LOGO</text>
+             <text x="185" y="257" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="17" fill="${ink}" fill-opacity=".75">YOUR LOGO</text>
              <text x="185" y="282" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="${ink}" fill-opacity=".6">type your shop name</text>`}
       </g>`;
-    pv.classList.remove("bump"); void pv.getBBox(); pv.classList.add("bump");
+  }
+  let lastType = sel.type;
+  function drawPreview(hex, text) {
+    if (sel.type === "delivery") drawDelivery(hex, sel.fabric, sel.size, text);
+    else { pv.setAttribute("viewBox", "120 -30 350 340"); pv.innerHTML = ART.paint(sel.type, hex, text, FONT); }
+    const cls = lastType !== sel.type ? "drop" : "bump";
+    lastType = sel.type;
+    pv.classList.remove("bump", "drop"); void pv.getBBox(); pv.classList.add(cls);
   }
 
-  /* ---------- Custom colour, print text, quantity ---------- */
-  const custom = { hex: $("customColor").value, note: "" };
-  let printText = "", qty = 1;
+  /* Count the total up or down instead of jumping */
+  const shown = new Map();
+  function countTo(el, value) {
+    const from = shown.get(el);
+    shown.set(el, value);
+    if (calm || from == null || from === value) { el.textContent = fmt(value); return; }
+    const t0 = performance.now(), d = 450;
+    const step = (now) => {
+      if (shown.get(el) !== value) return;
+      const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(from + (value - from) * e));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+  }
+
+  /* ---------- Inputs ---------- */
+  let printText = "", notes = "", qty = 1;
   $("customColor").addEventListener("input", (e) => { custom.hex = e.target.value; sel.color = "Custom"; update(true); });
-  $("customNote").addEventListener("input", (e) => { custom.note = e.target.value.trim(); update(); });
+  $("customNote").addEventListener("input", (e) => { custom.note = e.target.value.trim(); update(false); });
   $("printText").addEventListener("input", (e) => { printText = e.target.value; showTab("preview"); update(true); });
-  const setQty = (n) => { qty = Math.max(1, Math.min(999, Math.round(+n) || 1)); $("qty").value = qty; update(); };
+  $("notes").addEventListener("input", (e) => { notes = e.target.value.trim(); update(false); });
+  const setQty = (n) => { qty = Math.max(1, Math.min(999, Math.round(+n) || 1)); $("qty").value = qty; update(false); };
   $("qtyMinus").addEventListener("click", () => setQty(qty - 1));
   $("qtyPlus").addEventListener("click", () => setQty(qty + 1));
   $("qty").addEventListener("change", (e) => setQty(e.target.value));
   $("qtyQuick").addEventListener("click", (e) => { const b = e.target.closest("[data-q]"); if (b) setQty(b.dataset.q); });
 
+  function chooseType(t, scroll) {
+    sel.type = t;
+    showTab("preview");
+    update(true);
+    if (scroll) $("delivery").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }
+  $("types").addEventListener("click", (e) => { const b = e.target.closest(".type"); if (b) chooseType(b.dataset.type); });
+
   function update(redraw) {
-    const price = P.prices[sel.fabric][sel.size];
-    const total = price * qty;
+    const r = rangeOf(sel.type), isDelivery = sel.type === "delivery";
+    const price = isDelivery ? P.prices[sel.fabric][sel.size] : (r.price || null);
     const fabric = P.fabrics.find((f) => f.id === sel.fabric).label;
     const size = P.sizes.find((s) => s.id === sel.size);
     const isCustom = sel.color === "Custom";
-    const hex = isCustom ? custom.hex : (P.colors.find((c) => c.name === sel.color) || P.colors[0]).hex;
+    const hex = colorHex();
     const colorText = isCustom ? ("Custom" + (custom.note ? ` (${custom.note})` : "")) : sel.color;
-    const desc = `${fabric} · ${size.label} (${size.note}) · ${colorText}`;
+    const bagName = isDelivery ? P.name : r.name.replace(/s$/, "");
+    const desc = isDelivery ? `${bagName} · ${fabric} · ${size.label} (${size.note}) · ${colorText}` : `${bagName} · ${colorText}`;
+
+    $("pName").textContent = bagName;
+    $("pTagline").textContent = isDelivery ? P.tagline : r.text;
+    $("stepFabric").hidden = $("stepSize").hidden = !isDelivery;
+    document.querySelector('.tab[data-tab="photos"]').hidden = !isDelivery;
+    if (!isDelivery && !$("panel-photos").hidden) showTab("preview");
+    let n = 0;
+    document.querySelectorAll(".info .step:not(.step-first)").forEach((st) => { const num = st.querySelector(".n"); if (!st.hidden && num) num.textContent = ++n; });
+
     $("customPanel").hidden = !isCustom;
     $("customSwatch").style.background = custom.hex;
     $("customHex").textContent = custom.hex.toUpperCase();
-
     $("colorName").textContent = isCustom ? "Custom" : sel.color;
     $("summary").textContent = `${qty} × ${desc}${printText.trim() ? ` · Print “${printText.trim()}”` : ""}`;
-    $("unitLine").textContent = qty > 1 ? `${fmt(price)} each` : "Price";
-    $("summaryPrice").textContent = fmt(total);
-    $("barPrice").textContent = fmt(total);
-    $("barSub").textContent = `${qty > 1 ? qty + " × " : ""}${fabric} · ${size.label} · ${isCustom ? "Custom" : sel.color}`;
-    $("pvTag").innerHTML = `<i style="background:${hex}"></i>${esc(fabric)} · ${esc(size.label)} ${esc(size.note)}`;
+    if (price) {
+      $("unitLine").textContent = qty > 1 ? `${fmt(price)} each` : "Price";
+      countTo($("summaryPrice"), price * qty);
+      countTo($("barPrice"), price * qty);
+    } else {
+      shown.clear();
+      $("unitLine").textContent = "Price";
+      $("summaryPrice").textContent = $("barPrice").textContent = "On WhatsApp";
+    }
+    $("barSub").textContent = `${qty > 1 ? qty + " × " : ""}${bagName} · ${isCustom ? "Custom" : sel.color}`;
+    $("pvTag").innerHTML = `<i style="background:${hex}"></i>${esc(bagName)}${isDelivery ? ` · ${esc(size.label)} ${esc(size.note)}` : ""}`;
     $("preview").style.setProperty("--glow", hex);
 
     document.querySelectorAll("[data-fp]").forEach((el) => (el.textContent = fmt(P.prices[el.dataset.fp][sel.size])));
@@ -257,20 +333,18 @@
       b.setAttribute("aria-pressed", on);
     });
     document.querySelectorAll(".t-cell").forEach((c) =>
-      c.classList.toggle("active", c.dataset.fabric === sel.fabric && c.dataset.size === sel.size));
+      c.classList.toggle("active", isDelivery && c.dataset.fabric === sel.fabric && c.dataset.size === sel.size));
 
-    if (redraw !== false) drawPreview(hex, sel.fabric, sel.size, printText);
+    if (redraw !== false) { drawPreview(hex, printText); drawTypes(); }
 
-    const lines = [
-      `Hi ${S.brand}, I want to order:`, "",
-      P.name,
-      `Fabric: ${fabric}`,
-      `Size: ${size.label} (${size.note})`,
-      `Colour: ${isCustom ? `Custom colour ${custom.hex.toUpperCase()}${custom.note ? ` – ${custom.note}` : ""}` : sel.color}`
-    ];
+    const lines = [`Hi ${S.brand}, I want to order:`, "", bagName];
+    if (isDelivery) lines.push(`Fabric: ${fabric}`, `Size: ${size.label} (${size.note})`);
+    lines.push(`Colour: ${isCustom ? `Custom colour ${custom.hex.toUpperCase()}${custom.note ? ` – ${custom.note}` : ""}` : sel.color}`);
     if (printText.trim()) lines.push(`Print on bag: ${printText.trim()}`);
     lines.push(`Quantity: ${qty}`);
-    lines.push(qty > 1 ? `Price: ${fmt(price)} each, ${fmt(total)} total` : `Price: ${fmt(price)}`);
+    if (price) lines.push(qty > 1 ? `Price: ${fmt(price)} each, ${fmt(price * qty)} total` : `Price: ${fmt(price)}`);
+    if (notes) lines.push(`Details: ${notes}`);
+    if (!price) lines.push("", "Please tell me the price.");
     const url = wa(ph[0], lines.join("\n"));
     $("orderBtn").href = url;
     $("barBtn").href = url;
@@ -288,8 +362,26 @@
     }
     const c = e.target.closest(".t-cell");
     if (c) {
-      sel.fabric = c.dataset.fabric; sel.size = c.dataset.size; showTab("preview"); update(true);
+      sel.type = "delivery"; sel.fabric = c.dataset.fabric; sel.size = c.dataset.size;
+      showTab("preview"); update(true);
       $("delivery").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  /* Little burst when the order button is pressed */
+  $("orderBtn").addEventListener("click", (e) => {
+    if (calm) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX || box.left + box.width / 2, y = e.clientY || box.top + box.height / 2;
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("i");
+      s.className = "spark";
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      s.style.setProperty("--a", (i / 14) * 360 + "deg");
+      s.style.background = i % 2 ? "#25D366" : "#FB7D17";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 700);
     }
   });
 

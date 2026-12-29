@@ -18,21 +18,22 @@ window.SITE = {
 /* ------------------------------------------------------------------
    BAG RANGE
    Every kind of bag. "art" picks the drawing (delivery, office, school,
-   laptop, travel, tote). status: "available" or "soon".
-   When a new bag is ready, change its status to "available".
+   laptop, travel, tote). Delivery bags have a price list (below).
+   The others show "Price on WhatsApp" until you add a "price" here,
+   e.g.  price: 2500
    ------------------------------------------------------------------ */
 window.RANGE = [
-  { art: "delivery", name: "Delivery bags", status: "available",
+  { art: "delivery", name: "Delivery bags", word: "delivery",
     text: "Insulated food delivery backpacks. Any colour, with your shop's name." },
-  { art: "office",   name: "Office bags",   status: "soon",
-    text: "Office bags and briefcases. Tell us what you need." },
-  { art: "school",   name: "School bags",   status: "soon",
+  { art: "office",   name: "Office bags",   word: "the office",
+    text: "Office bags and briefcases, made in your colour." },
+  { art: "school",   name: "School bags",   word: "school",
     text: "Backpacks for school and college." },
-  { art: "laptop",   name: "Laptop bags",   status: "soon",
+  { art: "laptop",   name: "Laptop bags",   word: "your laptop",
     text: "Laptop bags with a shoulder strap." },
-  { art: "travel",   name: "Travel bags",   status: "soon",
+  { art: "travel",   name: "Travel bags",   word: "travel",
     text: "Trolley bags for trips." },
-  { art: "tote",     name: "Tote bags",     status: "soon",
+  { art: "tote",     name: "Tote bags",     word: "shopping",
     text: "Tote and shopping bags with your shop's logo." }
 ];
 
@@ -86,9 +87,9 @@ window.PRODUCT = {
   ],
 
   features: [
-    { icon: "heat",   title: "Keeps food hot", text: "Insulated inside so meals arrive warm." },
-    { icon: "straps", title: "Strong straps",  text: "Wide adjustable straps with metal buckles." },
-    { icon: "colour", title: "Any colour",     text: "Made to order in the colour you choose." },
-    { icon: "logo",   title: "Your logo",      text: "Ask us to print your shop's logo on it." }
+    { icon: "made",   title: "Made to order",  text: "Every bag is made for your order." },
+    { icon: "colour", title: "Any colour",     text: "Pick from our colours or choose your own." },
+    { icon: "logo",   title: "Your logo",      text: "Ask us to print your shop's logo on it." },
+    { icon: "heat",   title: "Keeps food hot", text: "Delivery bags are insulated inside so meals arrive warm." }
   ]
 };

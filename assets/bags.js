@@ -13,8 +13,23 @@
   const stitch = (d) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round" opacity=".9"/>`;
   const line = (d, w, c) => `<path d="${d}" fill="none" stroke="${c || NAVY}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
+  /* Colour helpers */
+  const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const toHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+  const mix = (hex, to, k) => { const a = rgb(hex), b = rgb(to); return toHex(a.map((v, i) => v + (b[i] - v) * k)); };
+  const lum = (hex) => { const [r, g, b] = rgb(hex); return (r * 299 + g * 587 + b * 114) / 1000; };
+  const BRAND = { navy: NAVY, light: LIGHT, side: SIDE, top: "#FF9124", bottom: "#F2620A" };
+  /* Colours for a bag of any colour */
+  const palette = (hex) => (!hex ? BRAND : {
+    navy: mix(hex, NAVY, lum(hex) < 60 ? 0.35 : 0.72), light: mix(hex, "#ffffff", 0.3), side: mix(hex, "#000000", 0.32),
+    top: mix(hex, "#ffffff", 0.12), bottom: mix(hex, "#000000", 0.08)
+  });
+
   /* Each bag: a function that takes the front fill (a gradient url or a colour). */
-  const BAGS = {
+  const makeBags = (C) => {
+  const NAVY = C.navy, LIGHT = C.light, SIDE = C.side;
+  const line = (d, w, c) => `<path d="${d}" fill="none" stroke="${c || NAVY}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return {
     delivery: (F) => `
       <path d="M180 52L222 14H440L391 52Z" fill="${LIGHT}"/>
       <path d="M391 52L440 14V234L391 274Z" fill="${SIDE}"/>
@@ -76,14 +91,39 @@
       <circle cx="214" cy="98" r="5" fill="${NAVY}"/>
       <circle cx="352" cy="98" r="5" fill="${NAVY}"/>`
   };
+  };
+  const BAGS = makeBags(BRAND);
+
+  /* Where the "A" (or a shop name) sits on each bag: centre x, centre y, max width */
+  const SPOT = {
+    delivery: [280, 180, 190], office: [285, 184, 196], school: [283, 178, 188],
+    laptop: [283, 182, 196], travel: [284, 182, 196], tote: [283, 184, 196]
+  };
 
   let uid = 0;
-  const grad = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9124"/><stop offset="1" stop-color="#F2620A"/></linearGradient>`;
+  const grad = (id, C) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${(C || BRAND).top}"/><stop offset="1" stop-color="${(C || BRAND).bottom}"/></linearGradient>`;
 
-  /* One bag with the white A on it. viewBox crops to the bag. */
-  function bagMark(type, cls) {
-    const id = "bpg" + (++uid);
-    return `<svg class="${cls || ""}" viewBox="140 0 310 284" aria-hidden="true"><defs>${grad(id)}</defs>${BAGS[type](`url(#${id})`)}<path d="${PATH_A}" fill="#fff" fill-rule="evenodd"/></svg>`;
+  /* One bag with the white A on it. viewBox crops to the bag. hex = optional bag colour. */
+  function bagMark(type, cls, hex) {
+    const id = "bpg" + (++uid), C = palette(hex);
+    const aFill = hex && lum(hex) > 190 ? NAVY : "#fff";
+    return `<svg class="${cls || ""}" viewBox="140 0 310 284" aria-hidden="true"><defs>${grad(id, C)}</defs>${makeBags(C)[type](`url(#${id})`)}<path d="${PATH_A}" fill="${aFill}" fill-rule="evenodd"/></svg>`;
+  }
+
+  /* A bag in any colour with the shop's name (or a "your logo" box) on it. Returns the inside of an <svg>. */
+  function paint(type, hex, text, fontFamily) {
+    const id = "bpp" + (++uid), C = palette(hex);
+    const ink = lum(hex) > 170 ? NAVY : "#FFFFFF";
+    const [cx, cy, mw] = SPOT[type] || SPOT.delivery;
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const t = (text || "").trim();
+    const fs = t ? Math.min(40, Math.floor(mw / (t.length * 0.6))) : 0;
+    const label = t
+      ? `<text x="${cx}" y="${cy + fs * 0.35}" text-anchor="middle" font-family="${fontFamily}" font-weight="800" font-size="${fs}" fill="${ink}" letter-spacing="-.5">${esc(t)}</text>`
+      : `<rect x="${cx - 72}" y="${cy - 40}" width="144" height="80" rx="10" fill="none" stroke="${ink}" stroke-opacity=".6" stroke-width="3" stroke-dasharray="8 6"/>
+         <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-family="${fontFamily}" font-weight="700" font-size="17" fill="${ink}" fill-opacity=".8">YOUR LOGO</text>
+         <text x="${cx}" y="${cy + 20}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="${ink}" fill-opacity=".65">type your shop name</text>`;
+    return `<defs>${grad(id, C)}</defs>${makeBags(C)[type](`url(#${id})`)}${label}`;
   }
 
   /* Full logo. With animate=true every bag is drawn and they take turns. */
@@ -98,5 +138,5 @@
       <path class="lg-a" d="${PATH_A}" fill="#fff" fill-rule="evenodd"/></svg>`;
   }
 
-  window.BAGSPRO_ART = { BAGS, bagMark, logo, NAVY, LIGHT, SIDE };
+  window.BAGSPRO_ART = { BAGS, bagMark, paint, logo, mix, lum, NAVY, LIGHT, SIDE };
 })();

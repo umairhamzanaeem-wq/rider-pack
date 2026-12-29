@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BagsPro — Delivery Bags Made to Order in Lahore</title>
-  <meta name="description" content="Insulated food delivery bags in Parachute, Rexine and Tarpol. Large 17 inch and Small 15 inch. Any colour, with your shop's name. Order on WhatsApp. Office, school, laptop and travel bags coming soon.">
+  <title>BagsPro — Delivery, Office, School &amp; Travel Bags Made to Order in Lahore</title>
+  <meta name="description" content="Delivery, office, school, laptop, travel and tote bags made to order in any colour, with your shop's name. Design your bag and order on WhatsApp. Lahore, Pakistan.">
   <meta name="theme-color" content="#0E1B3D">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BagsPro — Delivery Bags Made to Order">
-  <meta property="og:description" content="Insulated food delivery bags in any colour, with your shop's name. Order on WhatsApp.">
+  <meta property="og:title" content="BagsPro — Bags Made to Order">
+  <meta property="og:description" content="Delivery, office, school, laptop, travel and tote bags in any colour, with your shop's name. Order on WhatsApp.">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
   <link rel="preload" href="assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,26 +41,29 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="dot"></span>Made to order · Lahore</p>
           <h1>Bags for <span class="nowrap"><span class="swap" id="heroWord">every job</span>.</span></h1>
-          <p class="hero-lead">Delivery bags in any colour, with your shop's name on them. Pick the fabric, size and colour, then order on WhatsApp in one tap.</p>
+          <p class="hero-lead">Delivery, office, school, laptop, travel and tote bags. Made to order in any colour, with your shop's name on them. Design yours and order on WhatsApp in one tap.</p>
           <div class="hero-cta">
             <a class="btn btn-orange" href="#delivery">Design your bag</a>
             <a class="btn btn-ghost" data-wa target="_blank" rel="noopener">WhatsApp us</a>
           </div>
           <ul class="hero-facts">
-            <li><b>3</b> fabrics</li>
-            <li><b>2</b> sizes</li>
+            <li><b>6</b> bag types</li>
             <li><b>Any</b> colour</li>
+            <li><b>Your</b> logo</li>
           </ul>
         </div>
 
         <div class="stage" id="stage">
           <div class="stage-ring" aria-hidden="true"></div>
-          <div class="stage-art" id="stageArt" aria-hidden="true"></div>
+          <button class="stage-art" id="stageArt" type="button" aria-label="Show the next bag"></button>
+          <div class="stage-hint" aria-hidden="true">Tap the bag</div>
           <div class="stage-label" aria-live="polite">
             <b id="stageName">Delivery bags</b>
-            <span id="stageStatus" class="pill pill-on">Available now</span>
+            <span class="pill pill-on">Available now</span>
           </div>
           <div class="stage-dots" id="stageDots" role="tablist" aria-label="Bag types"></div>
+          <div class="stage-colors" id="stageColors" aria-label="Try a colour"></div>
+          <a class="stage-go" id="stageGo" href="#delivery">Design this bag <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -73,7 +76,7 @@
       <div class="head">
         <p class="kicker">The BagsPro range</p>
         <h2 class="title">One logo. Every kind of bag.</h2>
-        <p class="lead">Delivery bags are ready to order now. More bags are on the way. Ask us about them on WhatsApp.</p>
+        <p class="lead">Every bag is made to order in the colour you want, with your shop's name. Tap a bag to design it.</p>
       </div>
       <div class="range" id="rangeGrid"></div>
     </section>
@@ -82,8 +85,8 @@
     <section class="design" id="delivery">
       <div class="wrap">
         <div class="head">
-          <p class="kicker">Available now</p>
-          <h2 class="title">Design your delivery bag</h2>
+          <p class="kicker">Make it yours</p>
+          <h2 class="title">Design your bag</h2>
           <p class="lead">Change anything and watch your bag change with you.</p>
         </div>
 
@@ -119,21 +122,26 @@
 
           <!-- Right: choices -->
           <div class="info">
+            <div class="step step-first">
+              <h4>Choose your bag</h4>
+              <div class="types" id="types" role="radiogroup" aria-label="Bag type"></div>
+            </div>
+
             <h3 class="p-name" id="pName">Delivery Bag</h3>
             <p class="tagline" id="pTagline"></p>
 
-            <div class="step">
+            <div class="step" id="stepFabric">
               <h4><span class="n">1</span>Fabric</h4>
               <div class="choices c3" id="fabrics"></div>
             </div>
 
-            <div class="step">
+            <div class="step" id="stepSize">
               <h4><span class="n">2</span>Size</h4>
               <div class="choices c2" id="sizes"></div>
             </div>
 
             <div class="step">
-              <h4><span class="n">3</span>Colour <span class="picked" id="colorName"></span></h4>
+              <h4><span class="n" data-num></span>Colour <span class="picked" id="colorName"></span></h4>
               <div class="colors" id="colors"></div>
               <button type="button" class="custom-btn" data-group="color" data-val="Custom" aria-pressed="false">
                 <i class="rainbow"></i>
@@ -153,7 +161,7 @@
             </div>
 
             <div class="step">
-              <h4><span class="n">4</span>Your shop name <small class="opt">optional</small></h4>
+              <h4><span class="n" data-num></span>Your shop name <small class="opt">optional</small></h4>
               <label class="field">
                 <span class="sr">Name to print on the bag</span>
                 <input type="text" id="printText" placeholder="e.g. Ali Biryani" maxlength="18" autocomplete="off">
@@ -162,7 +170,7 @@
             </div>
 
             <div class="step">
-              <h4><span class="n">5</span>How many?</h4>
+              <h4><span class="n" data-num></span>How many?</h4>
               <div class="qty">
                 <button type="button" class="qty-btn" id="qtyMinus" aria-label="One less">−</button>
                 <input type="number" id="qty" value="1" min="1" max="999" inputmode="numeric" aria-label="Quantity">
@@ -173,6 +181,14 @@
                   <button type="button" data-q="25">25</button>
                 </div>
               </div>
+            </div>
+
+            <div class="step">
+              <h4><span class="n" data-num></span>Anything else? <small class="opt">optional</small></h4>
+              <label class="field">
+                <span class="sr">Extra details</span>
+                <input type="text" id="notes" placeholder="e.g. size, pockets, when you need them" maxlength="120" autocomplete="off">
+              </label>
             </div>
 
             <div class="order" id="orderBox">
@@ -205,7 +221,7 @@
       <section id="prices">
         <p class="kicker">Delivery bags</p>
         <h2 class="title">Price list</h2>
-        <p class="lead">Tap any price to choose it.</p>
+        <p class="lead">Tap any price to choose it. For other bags we confirm the price on WhatsApp.</p>
         <div class="table" id="priceTable"></div>
       </section>
 
@@ -213,7 +229,7 @@
         <p class="kicker">Easy</p>
         <h2 class="title">How to order</h2>
         <ol class="how">
-          <li><span>1</span><div><b>Design your bag</b><p>Pick fabric, size, colour and your shop name.</p></div></li>
+          <li><span>1</span><div><b>Design your bag</b><p>Pick the bag, colour and your shop name.</p></div></li>
           <li><span>2</span><div><b>Send on WhatsApp</b><p>Tap the green button and press send.</p></div></li>
           <li><span>3</span><div><b>We make &amp; deliver</b><p>We confirm your order and send it to you.</p></div></li>
         </ol>
@@ -223,8 +239,8 @@
     <!-- FEATURES -->
     <section class="wrap block">
       <div class="head">
-        <p class="kicker">Built for the road</p>
-        <h2 class="title">Why our delivery bags</h2>
+        <p class="kicker">Built to work</p>
+        <h2 class="title">Why BagsPro</h2>
       </div>
       <div class="features" id="features"></div>
     </section>
