@@ -40,13 +40,15 @@ window.PRODUCT = {
   tagline: "Insulated food delivery backpack. Made to order in any colour.",
 
   // Photos, in order. The first one is the cover.
-  // "fast" points to small, quick-loading copies (photo-1-640.webp, photo-1-960.webp,
-  // photo-1-thumb.webp). If you replace a photo, delete its "fast" part and the new
+  // "fast" points to small, quick-loading copies (bag-1-640.webp, bag-1-960.webp,
+  // bag-1-thumb.webp). If you replace a photo, delete its "fast" part and the new
   // photo will show.
   images: [
-    { src: "images/photo-1.jpg", fast: "images/photo-1", alt: "Blue delivery bag, front view with zip pocket" },
-    { src: "images/photo-2.jpg", fast: "images/photo-2", alt: "Delivery bag with space for your logo" },
-    { src: "images/photo-3.jpg", fast: "images/photo-3", alt: "Red delivery bag, back view with shoulder straps" }
+    { src: "images/bag-1.jpg", fast: "images/bag-1", alt: "Blue delivery bag, front view with zip pocket and buckle" },
+    { src: "images/bag-2.jpg", fast: "images/bag-2", alt: "Red delivery bag, back view with shoulder straps" },
+    { src: "images/bag-3.jpg", fast: "images/bag-3", alt: "Red delivery bag open at the front, showing the insulated inside and wire shelf" },
+    { src: "images/bag-4.jpg", fast: "images/bag-4", alt: "Black delivery bag, front view with clear pocket" },
+    { src: "images/bag-5.jpg", fast: "images/bag-5", alt: "Black delivery bag with size shown: 17 inch on each side" }
   ],
 
   fabrics: [
