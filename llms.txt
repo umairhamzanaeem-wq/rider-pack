@@ -1,12 +1,18 @@
 # BagsPro
 
-> BagsPro makes custom bags to order and takes orders worldwide. Custom delivery bags (insulated food delivery backpacks) can be ordered one at a time or in bulk, with your logo, in any colour. Office, school, laptop, travel and tote bags are made in bulk orders only.
+> BagsPro makes custom bags to order and takes orders worldwide. Custom delivery bags (insulated food delivery backpacks) can be ordered one at a time or in bulk, with your logo, in any colour. BagsPro makes three types of bags: delivery bags, pouch bags and bucket bags.
 
 ## Delivery bags
 - Fabrics: Parachute, Rexine, Tarpol
 - Sizes: Large (17 inch), Small (15 inch)
 - Prices: Rs. 3,000 to Rs. 4,500 per bag depending on fabric and size
 - Logo printing and any colour available
+
+## Pouch and bucket bags
+- Bucket bag: like the delivery bag (which opens at the front), but it opens on top
+- Pouch bag: like the delivery bag, but flatter
+- Any colour, logo printing available
+- Price confirmed on WhatsApp or by email
 
 ## Contact
 - Website: https://bagspro.online/

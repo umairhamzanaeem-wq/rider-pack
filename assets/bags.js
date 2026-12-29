@@ -1,7 +1,7 @@
 /* ==================================================================
    BagsPro logo + bag drawings.
-   The logo's "A" sits on a bag. The bag changes to show every kind
-   of bag we make. Drawings use the logo's own coordinates
+   The logo's "A" sits on a bag. The bag changes to show the three
+   bags we make: delivery, pouch and bucket. Drawings use the logo's own coordinates
    (1310 x 284); the bag sits between x 150 and x 450.
    ================================================================== */
 (function () {
@@ -40,71 +40,35 @@
       ${stitch("M174 75H391L437 40")}
       ${line("M274 40v-6a36 20 0 0 1 72 0v6", 10)}`,
 
-    office: (F) => `
-      <rect x="238" y="68" width="16" height="16" rx="4" fill="${NAVY}"/>
-      <rect x="312" y="68" width="16" height="16" rx="4" fill="${NAVY}"/>
-      ${line("M246 76V54a14 14 0 0 1 14-14h46a14 14 0 0 1 14 14V76", 14)}
-      <rect x="148" y="82" width="268" height="194" rx="18" fill="${F}"/>
-      <path d="M148 258H416v0a18 18 0 0 1-18 18H166a18 18 0 0 1-18-18Z" fill="${SIDE}" opacity=".55"/>
-      <path d="M148 112H416" stroke="${SIDE}" stroke-width="4"/>
-      ${stitch("M160 120H404")}
-      <path d="M148 100a18 18 0 0 1 18-18H398a18 18 0 0 1 18 18v6H148Z" fill="#fff" opacity=".14"/>
-      <rect x="166" y="100" width="32" height="26" rx="6" fill="${LIGHT}" stroke="${NAVY}" stroke-width="4"/>
-      <rect x="366" y="100" width="32" height="26" rx="6" fill="${LIGHT}" stroke="${NAVY}" stroke-width="4"/>
-      <rect x="179" y="108" width="6" height="10" rx="3" fill="${NAVY}"/>
-      <rect x="379" y="108" width="6" height="10" rx="3" fill="${NAVY}"/>
-      ${line("M150 250v8a16 16 0 0 0 16 16h10", 6)}
-      ${line("M414 250v8a16 16 0 0 1-16 16h-10", 6)}
-      <rect x="180" y="274" width="22" height="7" rx="3" fill="${NAVY}"/>
-      <rect x="362" y="274" width="22" height="7" rx="3" fill="${NAVY}"/>`,
+    /* Pouch: like the delivery bag, but flatter and lower */
+    pouch: (F) => `
+      ${line("M250 98v-6a35 18 0 0 1 70 0v6", 10)}
+      <path d="M168 112L188 94H432L410 112Z" fill="${LIGHT}"/>
+      <path d="M410 112L432 94V256L410 274Z" fill="${SIDE}"/>
+      <rect x="160" y="112" width="250" height="162" rx="7" fill="${F}"/>
+      <path d="M160 138V119a7 7 0 0 1 7-7H410V138Z" fill="${NAVY}"/>
+      <path d="M410 112L432 94V120L410 138Z" fill="${NAVY}"/>
+      ${stitch("M164 132H410L429 116")}
+      ${stitch("M172 262H398")}`,
 
-    school: (F) => `
-      ${line("M182 128C150 150 150 232 178 262", 13)}
-      ${line("M384 128C416 150 416 232 388 262", 13)}
-      ${line("M262 38C262 8 304 8 304 38", 10)}
-      <path d="M168 260V112C168 58 214 30 283 30C352 30 398 58 398 112V260a14 14 0 0 1-14 14H182a14 14 0 0 1-14-14Z" fill="${F}"/>
-      <path d="M368 52C390 68 398 88 398 112V260a14 14 0 0 1-14 14H372a14 14 0 0 0 10-14V112C382 88 378 68 368 52Z" fill="${SIDE}" opacity=".55"/>
-      ${line("M180 106C180 66 220 44 283 44C346 44 386 66 386 106", 14)}
-      ${stitch("M182 92C188 66 224 52 283 52C342 52 378 66 384 92")}
-      <circle cx="372" cy="70" r="7" fill="${LIGHT}" stroke="${NAVY}" stroke-width="4"/>`,
-
-    laptop: (F) => `
-      ${line("M180 92C180 -8 386 -8 386 92", 12)}
-      <rect x="158" y="74" width="250" height="208" rx="18" fill="${F}"/>
-      <rect x="168" y="84" width="230" height="190" rx="12" fill="none" stroke="${NAVY}" stroke-width="5"/>
-      ${stitch("M184 79H382")}
-      <circle cx="180" cy="92" r="9" fill="${LIGHT}" stroke="${NAVY}" stroke-width="5"/>
-      <circle cx="386" cy="92" r="9" fill="${LIGHT}" stroke="${NAVY}" stroke-width="5"/>
-      <rect x="352" y="74" width="12" height="26" rx="4" fill="${NAVY}"/>`,
-
-    travel: (F) => `
-      ${line("M250 62V18M318 62V18", 10)}
-      ${line("M242 16H326", 13)}
-      <path d="M172 66L202 44H432L402 66Z" fill="${LIGHT}"/>
-      <path d="M402 66L432 44V246L402 270Z" fill="${SIDE}"/>
-      <rect x="166" y="66" width="236" height="206" rx="16" fill="${F}"/>
-      <path d="M166 88V82a16 16 0 0 1 16-16H386a16 16 0 0 1 16 16V88Z" fill="${NAVY}"/>
-      <path d="M402 66L432 44V66L402 88Z" fill="${NAVY}"/>
-      ${stitch("M182 84H386")}
-      <circle cx="196" cy="276" r="7" fill="${NAVY}"/>
-      <circle cx="372" cy="276" r="7" fill="${NAVY}"/>`,
-
-    tote: (F) => `
-      ${line("M232 92C232 34 334 34 334 92", 9, SIDE)}
-      ${line("M214 92C214 18 352 18 352 92", 11)}
-      <path d="M156 80H410L396 262a14 14 0 0 1-14 12H184a14 14 0 0 1-14-12Z" fill="${F}"/>
-      <path d="M156 80H410L408 94H158Z" fill="${NAVY}"/>
-      <path d="M392 94H408L396 262a14 14 0 0 1-14 12H378a14 14 0 0 0 6-12Z" fill="${SIDE}" opacity=".5"/>
-      <circle cx="214" cy="98" r="5" fill="${NAVY}"/>
-      <circle cx="352" cy="98" r="5" fill="${NAVY}"/>`
+    /* Bucket: the same box as the delivery bag, but it opens on top (lid lifted) */
+    bucket: (F) => `
+      <path d="M222 36H440L446 6H230Z" fill="${LIGHT}"/>
+      ${stitch("M238 14H436L433 28H234")}
+      <path d="M170 74L222 36H440L391 74Z" fill="${NAVY}"/>
+      <path d="M196 68L230 43H418L386 68Z" fill="#000" opacity=".28"/>
+      <path d="M391 74L440 36V236L391 274Z" fill="${SIDE}"/>
+      <rect x="170" y="74" width="221" height="200" rx="7" fill="${F}"/>
+      <path d="M170 90V81a7 7 0 0 1 7-7H391V90Z" fill="${NAVY}"/>
+      <path d="M391 74L440 36V52L391 90Z" fill="${NAVY}"/>
+      ${stitch("M176 100H391L437 62")}`
   };
   };
   const BAGS = makeBags(BRAND);
 
   /* Where the "A" (or a shop name) sits on each bag: centre x, centre y, max width */
   const SPOT = {
-    delivery: [280, 180, 190], office: [282, 196, 200], school: [283, 178, 188],
-    laptop: [283, 182, 196], travel: [284, 182, 196], tote: [283, 184, 196]
+    delivery: [280, 180, 190], pouch: [285, 208, 200], bucket: [280, 190, 190]
   };
 
   let uid = 0;

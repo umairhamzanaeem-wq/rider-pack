@@ -46,37 +46,36 @@
   $("logo").innerHTML = ART.logo(true);
   $("footLogo").innerHTML = ART.logo(false);
   $("stageDots").innerHTML = R.map((r, i) =>
-    `<button class="sd${i === 0 ? " on" : ""}" role="tab" aria-selected="${i === 0}" data-i="${i}" title="${esc(r.name)}"><span>${esc(r.name)}</span></button>`).join("");
-  $("teamArt").innerHTML = ["office", "delivery", "tote"].map((t) => ART.bagMark(t)).join("");
+    `<button class="sd${i === 0 ? " on" : ""}" role="tab" aria-selected="${i === 0}" data-i="${i}" >${esc(r.name.replace(/ bags$/, ""))}</button>`).join("");
+  $("teamArt").innerHTML = ["pouch", "delivery", "bucket"].map((t) => ART.bagMark(t)).join("");
 
-  /* Colour dots under the big bag: the logo orange first, then a few bag colours */
-  let heroHex = null;
-  const heroColors = [{ name: "BagsPro orange", hex: null }].concat(P.colors.filter((c) => ["Red", "Blue", "Black", "Green", "Yellow", "Pink"].includes(c.name)));
-  $("stageColors").innerHTML = heroColors.map((c, i) =>
-    `<button class="sc${i === 0 ? " on" : ""}" data-hex="${c.hex || ""}" data-name="${esc(c.name)}" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="--sw:${c.hex || "linear-gradient(135deg,#FF9124,#F2620A)"}"></button>`).join("");
-
+  /* Big bags at the top: each one shows a sample shop name in its own colour */
+  const SAMPLES = [["#F45200", "Ali Biryani"], ["#F5C518", "Pizza Point"], ["#D91414", "Burger Hub"]];
+  const minPrice = Math.min(...Object.values(P.prices).flatMap((s) => Object.values(s)));
+  const stageFrom = (r) => ($("stageFrom").textContent = r.price ? `From ${fmt(r.price)}` : r.art === "delivery" ? `From ${fmt(minPrice)}` : "Price on WhatsApp");
+  stageFrom(R[0]);
   let bagIndex = 0, timer = null, firstTick = true;
   function drawStage() {
-    $("stageArt").innerHTML = types.map((t, i) => ART.bagMark(t, "st-bag" + (i === bagIndex ? " on" : ""), heroHex)).join("");
+    $("stageArt").innerHTML = types.map((t, i) => {
+      const [hex, name] = SAMPLES[i % SAMPLES.length];
+      return `<svg class="st-bag${i === bagIndex ? " on" : ""}" viewBox="140 0 310 284" aria-hidden="true">${ART.paint(t, hex, name, FONT)}</svg>`;
+    }).join("");
   }
   drawStage();
 
   function showBag(i) {
     bagIndex = (i + types.length) % types.length;
     const t = types[bagIndex], r = R[bagIndex];
-    document.querySelectorAll(".lg-bag").forEach((g) => g.classList.toggle("on", g.dataset.bag === t));
+    document.querySelectorAll("#logo .lg-bag").forEach((g) => g.classList.toggle("on", g.dataset.bag === t));
     const a = document.querySelector("#logo .lg-a");
     if (a) { a.classList.remove("pop"); void a.getBBox(); a.classList.add("pop"); }
     document.querySelectorAll(".st-bag").forEach((s, k) => s.classList.toggle("on", k === bagIndex));
     document.querySelectorAll(".sd").forEach((d, k) => { d.classList.toggle("on", k === bagIndex); d.setAttribute("aria-selected", k === bagIndex); });
     $("stageName").textContent = r.name;
+    stageFrom(r);
     $("stagePill").textContent = r.bulk ? "Bulk orders" : "Available now";
     $("stagePill").className = "pill " + (r.bulk ? "pill-bulk" : "pill-on");
-    $("stageGo").firstChild.textContent = `Design this ${r.name.toLowerCase().replace(/s$/, "")} `;
-    const w = $("heroWord");
-    w.classList.remove("in"); void w.offsetWidth;
-    w.textContent = r.word || r.name.toLowerCase();
-    w.classList.add("in");
+    $("stageGo").firstChild.textContent = `Order this ${r.name.toLowerCase().replace(/s$/, "")} `;
   }
   function stop() { clearInterval(timer); clearTimeout(timer); }
   function play(delay) {
@@ -89,49 +88,21 @@
   }
   const pick = (i, hold) => { firstTick = false; showBag(i); play(hold || 7000); };
   $("stageDots").addEventListener("click", (e) => { const d = e.target.closest(".sd"); if (d) pick(+d.dataset.i); });
-  $("stageArt").addEventListener("click", () => {
-    const art = $("stageArt");
-    art.classList.remove("squish"); void art.offsetWidth; art.classList.add("squish");
-    pick(bagIndex + 1);
-  });
-  $("stageColors").addEventListener("click", (e) => {
-    const b = e.target.closest(".sc"); if (!b) return;
-    heroHex = b.dataset.hex || null;
-    document.querySelectorAll(".sc").forEach((x) => x.classList.toggle("on", x === b));
-    drawStage();
-    if (heroHex) { sel.color = b.dataset.name; update(true); }
-    play(7000);
-  });
+  $("stageArt").addEventListener("click", () => pick(bagIndex + 1));
   $("stageGo").addEventListener("click", (e) => { e.preventDefault(); chooseType(types[bagIndex], true); });
   $("logo").addEventListener("mouseenter", () => { if (!calm) pick(bagIndex + 1, 2800); });
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : play(2800)));
   play(2800);
 
-  /* Tilt the big bag with the mouse */
-  const stage = $("stage"), stageArt = $("stageArt");
-  if (!calm && window.matchMedia("(hover: hover)").matches) {
-    stage.addEventListener("pointermove", (e) => {
-      const b = stage.getBoundingClientRect();
-      const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      stageArt.style.setProperty("--ry", `${x * 22}deg`);
-      stageArt.style.setProperty("--rx", `${-y * 16}deg`);
-    });
-    stage.addEventListener("pointerleave", () => { stageArt.style.setProperty("--ry", "0deg"); stageArt.style.setProperty("--rx", "0deg"); });
-  }
-
-  /* ---------- Ticker ---------- */
-  const tick = R.map((r) => r.name).concat(["Any colour", "Your shop's name", "Made to order", "Order on WhatsApp", "Worldwide delivery"]);
-  const tickHtml = tick.map((t) => `<span>${esc(t)}</span><i></i>`).join("");
-  $("ticker").innerHTML = tickHtml + tickHtml;
-
   /* ---------- Range cards: hover paints the bag in every colour, click designs it ---------- */
-  $("rangeGrid").innerHTML = R.map((r) => `
-    <article class="card" data-type="${r.art}" data-reveal>
-      <div class="card-art">${ART.bagMark(r.art)}</div>
-      <span class="pill ${r.bulk ? "pill-bulk" : "pill-on"}">${r.bulk ? "Bulk orders only" : "Available now · single or bulk"}</span>
+  const cardHex = ["", "#1F4FD8", "#1F7A3E"];
+  $("rangeGrid").innerHTML = R.map((r, i) => `
+    <article class="card" data-type="${r.art}" data-hex="${cardHex[i % cardHex.length]}" data-reveal>
+      <div class="card-art">${ART.bagMark(r.art, "", cardHex[i % cardHex.length] || null)}</div>
+      <span class="pill ${r.bulk ? "pill-bulk" : "pill-on"}">${r.bulk ? "Bulk orders only" : "Order 1 or many"}</span>
       <h3>${esc(r.name)}</h3>
       <p>${esc(r.text)}</p>
-      <a class="card-link" href="#delivery" data-type="${r.art}">Design yours <span aria-hidden="true">→</span></a>
+      <a class="card-link" href="#delivery" data-type="${r.art}">Order this bag <span aria-hidden="true">→</span></a>
     </article>`).join("");
   document.querySelectorAll(".card").forEach((card) => {
     let t = null, k = 0;
@@ -143,7 +114,7 @@
       paint(P.colors[k++ % P.colors.length].hex);
       t = setInterval(() => paint(P.colors[k++ % P.colors.length].hex), 520);
     });
-    card.addEventListener("pointerleave", () => { clearInterval(t); paint(null); });
+    card.addEventListener("pointerleave", () => { clearInterval(t); paint(card.dataset.hex || null); });
   });
   $("rangeGrid").addEventListener("click", (e) => {
     const c = e.target.closest(".card"); if (!c) return;
@@ -252,9 +223,8 @@
   function drawPreview(hex, text) {
     if (sel.type === "delivery") drawDelivery(hex, sel.fabric, sel.size, text);
     else { pv.setAttribute("viewBox", "120 -30 350 340"); pv.innerHTML = ART.paint(sel.type, hex, text, FONT); }
-    const cls = lastType !== sel.type ? "drop" : "bump";
+    if (lastType !== sel.type) { pv.classList.remove("drop"); void pv.getBBox(); pv.classList.add("drop"); }
     lastType = sel.type;
-    pv.classList.remove("bump", "drop"); void pv.getBBox(); pv.classList.add(cls);
   }
 
   /* Count the total up or down instead of jumping */
@@ -271,7 +241,6 @@
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-    el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
   }
 
   /* ---------- Inputs ---------- */
@@ -312,11 +281,10 @@
     document.querySelector('.tab[data-tab="photos"]').hidden = !isDelivery;
     if (!isDelivery && !$("panel-photos").hidden) showTab("preview");
     let n = 0;
-    document.querySelectorAll(".info .step:not(.step-first)").forEach((st) => { const num = st.querySelector(".n"); if (!st.hidden && num) num.textContent = ++n; });
+    document.querySelectorAll(".info .step").forEach((st) => { const num = st.querySelector(".n"); if (!st.hidden && num) num.textContent = ++n; });
 
     $("customPanel").hidden = !isCustom;
     $("customSwatch").style.background = custom.hex;
-    $("customHex").textContent = custom.hex.toUpperCase();
     $("colorName").textContent = isCustom ? "Custom" : sel.color;
     $("summary").textContent = `${qty} × ${desc}${printText.trim() ? ` · Print “${printText.trim()}”` : ""}`;
     if (price) {
@@ -375,23 +343,6 @@
     }
   });
 
-  /* Little burst when the order button is pressed */
-  $("orderBtn").addEventListener("click", (e) => {
-    if (calm) return;
-    const box = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX || box.left + box.width / 2, y = e.clientY || box.top + box.height / 2;
-    for (let i = 0; i < 14; i++) {
-      const s = document.createElement("i");
-      s.className = "spark";
-      s.style.left = x + "px";
-      s.style.top = y + "px";
-      s.style.setProperty("--a", (i / 14) * 360 + "deg");
-      s.style.background = i % 2 ? "#25D366" : "#FB7D17";
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 700);
-    }
-  });
-
   /* ---------- Reveal on scroll ---------- */
   document.querySelectorAll(".head, .duo > section, .team").forEach((el) => el.setAttribute("data-reveal", ""));
   if ("IntersectionObserver" in window && !calm) {
@@ -415,7 +366,7 @@
 
   update(true);
 
-  /* Deep link from landing pages: /?bag=office#delivery opens the designer on that bag */
+  /* Deep link from landing pages: /?bag=pouch#delivery opens the designer on that bag */
   const want = new URLSearchParams(location.search).get("bag");
   if (want && R.some((r) => r.art === want)) chooseType(want, location.hash === "#delivery");
 })();
