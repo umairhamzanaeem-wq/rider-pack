@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
   <link rel="preload" href="assets/fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=6">
+  <link rel="stylesheet" href="assets/site.css?v=12">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://bagspro.online/#org", "name": "BagsPro", "url": "https://bagspro.online/", "logo": "https://bagspro.online/images/logo.png", "email": "info@bagspro.online", "telephone": "+923104525194", "areaServed": "Worldwide", "contactPoint": {"@type": "ContactPoint", "telephone": "+923104525194", "email": "info@bagspro.online", "contactType": "sales", "areaServed": "Worldwide", "availableLanguage": ["English", "Urdu"]}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://bagspro.online/#website", "name": "BagsPro", "url": "https://bagspro.online/", "publisher": {"@id": "https://bagspro.online/#org"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Custom Delivery Bag", "description": "Insulated food delivery backpack, made to order in any colour with your logo. Parachute, Rexine or Tarpol fabric; Large 17 inch or Small 15 inch.", "image": ["https://bagspro.online/images/bag-1.jpg", "https://bagspro.online/images/bag-2.jpg", "https://bagspro.online/images/bag-3.jpg", "https://bagspro.online/images/bag-4.jpg", "https://bagspro.online/images/bag-5.jpg"], "brand": {"@type": "Brand", "name": "BagsPro"}, "material": "Parachute, Rexine, Tarpol", "offers": {"@type": "AggregateOffer", "priceCurrency": "PKR", "lowPrice": "3000", "highPrice": "4500", "offerCount": "6", "availability": "https://schema.org/InStock", "seller": {"@id": "https://bagspro.online/#org"}}}</script>
@@ -34,8 +34,9 @@
     <div class="wrap top-in">
       <a href="#" class="logo" id="logo" aria-label="BagsPro home"><img src="images/logo.png" alt="BagsPro" width="220" height="48"></a>
       <nav class="links" aria-label="Page sections">
-        <a href="#range">Our bags</a>
         <a href="#photos">Photos</a>
+        <a href="#customers">Customers</a>
+        <a href="#range">Our bags</a>
         <a href="#delivery">Order</a>
         <a href="#prices">Prices</a>
         <a href="#faq">Questions</a>
@@ -48,8 +49,9 @@
     </div>
   </header>
   <nav class="quick" aria-label="Jump to">
-    <a href="#range">Our bags</a>
     <a href="#photos">Photos</a>
+    <a href="#customers">Customers</a>
+    <a href="#range">Our bags</a>
     <a href="#delivery">Order</a>
     <a href="#prices">Prices</a>
     <a href="#faq">Questions</a>
@@ -64,6 +66,7 @@
         <div class="hero-copy">
           <h1 class="eyebrow"><span class="dot"></span>Custom delivery bags · Made to order · Worldwide</h1>
           <p class="hero-title">Delivery bags with <span class="swap">your shop's name</span></p>
+          <div class="hero-shots" id="heroShots" aria-label="Real photos of our bags"></div>
           <p class="hero-lead">We make delivery, pouch and bucket bags in any colour, with your shop's name or logo. Choose your bag, then send your order on WhatsApp.</p>
           <div class="hero-cta">
             <a class="btn btn-orange" href="#delivery">Choose your bag</a>
@@ -98,6 +101,24 @@
       </ol>
     </div>
 
+    <!-- REAL PHOTOS -->
+    <section class="wrap block" id="photos">
+      <div class="head">
+        <p class="kicker">Real photos</p>
+        <h2 class="title">See our real bags</h2>
+        <p class="lead">Photos of bags made in our workshop. Tap a photo to see it bigger.</p>
+      </div>
+      <div class="shots" id="shots"></div>
+    </section>
+    <!-- OUR CUSTOMERS -->
+    <section class="wrap block" id="customers">
+      <div class="head">
+        <p class="kicker">Our customers</p>
+        <h2 class="title">Bags we made for real shops</h2>
+        <p class="lead">These bags were printed with the customer's own name and design. Swipe a photo to see more of the same bag.</p>
+      </div>
+      <div class="custs" id="customerList"></div>
+    </section>
     <!-- RANGE -->
     <section class="wrap block" id="range">
       <div class="head">
@@ -109,15 +130,6 @@
       <p class="lp-home-links">Buying in bulk? <a href="/food-delivery-bags-wholesale/">Food delivery bags wholesale</a></p>
     </section>
 
-    <!-- REAL PHOTOS -->
-    <section class="wrap block" id="photos">
-      <div class="head">
-        <p class="kicker">Real photos</p>
-        <h2 class="title">See our real bags</h2>
-        <p class="lead">Photos of bags made in our workshop. Tap a photo to see it bigger.</p>
-      </div>
-      <div class="shots" id="shots"></div>
-    </section>
     <dialog class="zoom" id="zoom" aria-label="Photo">
       <img id="zoomImg" alt="">
       <button class="zoom-close" id="zoomClose" aria-label="Close photo">&times;</button>
@@ -378,8 +390,8 @@
     <a class="btn btn-wa" id="barBtn" target="_blank" rel="noopener">Order now</a>
   </div>
 
-  <script src="assets/data.js?v=6"></script>
-  <script src="assets/bags.js?v=6"></script>
-  <script src="assets/site.js?v=6"></script>
+  <script src="assets/data.js?v=12"></script>
+  <script src="assets/bags.js?v=12"></script>
+  <script src="assets/site.js?v=12"></script>
 </body>
 </html>

@@ -561,3 +561,48 @@ h1.eyebrow { font-family: var(--font); font-weight: 600; font-size: 13px; line-h
   .lp-table th, .lp-table td { padding: 12px 10px; font-size: 14.5px; white-space: normal; }
   .lp-table thead th { font-size: 13px; }
 }
+
+/* Our customers */
+.cust-name { margin: 0 0 16px; font-family: var(--display); font-size: 22px; font-weight: 700; }
+.cust-name::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: var(--orange); }
+
+/* Phones: real photos first. A swipe strip sits right under the headline; the drawing panel moves out of the way. */
+.hero-shots { display: none; }
+@media (max-width: 860px) {
+  .hero-in { padding-top: 18px; padding-bottom: 24px; gap: 0; }
+  h1.eyebrow { margin-bottom: 8px; }
+  .hero-title { font-size: clamp(27px, 7.6vw, 40px); }
+  .hero-shots { display: flex; gap: 10px; margin: 14px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .hero-shots::-webkit-scrollbar { display: none; }
+  .hs { position: relative; flex: 0 0 66%; max-width: 300px; aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; scroll-snap-align: center; cursor: zoom-in; }
+  .hs picture, .hs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hs span { position: absolute; left: 8px; top: 8px; padding: 4px 9px; border-radius: 6px; background: rgba(14, 27, 61, .88); color: #fff; font-size: 12.5px; font-weight: 600; }
+  .hero-lead { font-size: 16px; margin: 14px 0 16px; }
+  .hero-facts { flex-direction: row; gap: 6px 16px; margin-top: 16px; padding-top: 14px; font-size: 14px; }
+  .stage { display: none; }
+  .easy-in { padding-top: 14px; padding-bottom: 14px; }
+  .block { padding-top: 56px; }
+  .head { margin-bottom: 24px; }
+  .cust-name { font-size: 19px; margin-bottom: 12px; }
+}
+
+/* Our customers: one card per shop, swipe for more photos */
+.custs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cust { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.cust-view { position: relative; }
+.cust-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; aspect-ratio: 9 / 10; }
+.cust-slides::-webkit-scrollbar { display: none; }
+.cust-slide { flex: 0 0 100%; scroll-snap-align: start; padding: 0; border: 0; background: #fff; cursor: zoom-in; }
+.cust-slide picture, .cust-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cust-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--navy); display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 4px rgba(14, 27, 61, .25); }
+.cust-nav svg { width: 20px; height: 20px; }
+.cust-nav:disabled { opacity: 0; pointer-events: none; }
+.cust-prev { left: 10px; } .cust-next { right: 10px; }
+.cust-count { position: absolute; right: 10px; top: 10px; padding: 3px 9px; border-radius: 6px; background: rgba(14, 27, 61, .85); color: #fff; font-size: 12.5px; font-weight: 600; }
+.cust-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--line); font-size: 16px; }
+.cust-dots { display: inline-flex; gap: 6px; }
+.cust-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.cust-dots i.on { background: var(--orange); }
+@media (max-width: 860px) { .custs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 560px) { .custs { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cust-slides { scroll-behavior: auto; } }

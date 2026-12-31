@@ -12,7 +12,17 @@ window.SITE = {
     { show: "03104525194", intl: "923104525194" }
   ],
   email: "info@bagspro.online",
-  address: "Worldwide"   // shown in the footer under "We deliver"
+  address: "Worldwide",   // shown in the footer under "We deliver"
+
+  // OUR CUSTOMERS: bags we made for real shops. To add a customer, copy one block.
+  customers: [
+    { name: "Kaka Fries Corner",
+      images: [
+        { src: "images/customer-kaka-1.jpg", fast: "images/customer-kaka-1", alt: "Delivery bag printed for Kaka Fries Corner, front with logo" },
+        { src: "images/customer-kaka-2.jpg", fast: "images/customer-kaka-2", alt: "Delivery bag printed for Kaka Fries Corner, side with fries and tea" },
+        { src: "images/customer-kaka-3.jpg", fast: "images/customer-kaka-3", alt: "Delivery bag printed for Kaka Fries Corner, side with the menu" }
+      ] }
+  ]
 };
 
 /* ------------------------------------------------------------------

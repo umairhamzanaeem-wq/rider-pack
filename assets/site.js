@@ -161,16 +161,56 @@
   slides.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(current + 1); if (e.key === "ArrowLeft") go(current - 1); });
   drawGallery(P.images);
 
-  /* ---------- Front page photo wall (every real photo; tap to see it bigger) ---------- */
+  /* ---------- Real photos: wall, customers, and the swipe strip at the top on phones ---------- */
   const shots = [
     ...P.images.map((im) => ({ ...im, label: "Delivery bag" })),
     ...R.flatMap((r) => (r.images || []).map((im) => ({ ...im, label: r.name.replace(/s$/, "") })))
   ];
-  $("shots").innerHTML = shots.map((im, i) =>
-    `<button class="shot" data-i="${i}" data-reveal><picture>${im.fast ? `<source type="image/webp" srcset="${im.fast}-640.webp 640w, ${im.fast}-960.webp 960w" sizes="(max-width: 560px) 50vw, 380px">` : ""}<img loading="lazy" decoding="async" src="${im.src}" alt="${esc(im.alt)}"></picture><span>${esc(im.label)}</span></button>`).join("");
-  $("shots").addEventListener("click", (e) => {
-    const b = e.target.closest(".shot"); if (!b) return;
-    const im = shots[+b.dataset.i];
+  const custShots = (S.customers || []).flatMap((c) => c.images.map((im) => ({ ...im, label: c.name })));
+  const all = [...shots, ...custShots];
+  const pic = (im, sizes, lazy) =>
+    `<picture>${im.fast ? `<source type="image/webp" srcset="${im.fast}-640.webp 640w, ${im.fast}-960.webp 960w" sizes="${sizes}">` : ""}<img ${lazy ? 'loading="lazy" ' : ""}decoding="async" src="${im.src}" alt="${esc(im.alt)}"></picture>`;
+  const tile = (im, reveal) =>
+    `<button class="shot" data-shot="${all.indexOf(im)}"${reveal ? " data-reveal" : ""}>${pic(im, "(max-width: 560px) 50vw, 380px", true)}<span>${esc(im.label)}</span></button>`;
+  $("shots").innerHTML = shots.map((im) => tile(im, true)).join("");
+  /* One card per shop: one photo shows, swipe (or use the arrows) to see the rest */
+  const arrow = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  $("customerList").innerHTML = (S.customers || []).map((c) => {
+    const many = c.images.length > 1;
+    return `<article class="cust" data-reveal>
+      <div class="cust-view">
+        <div class="cust-slides" tabindex="0" aria-label="Photos of the bag for ${esc(c.name)}">${c.images.map((im) =>
+          `<button class="cust-slide" data-shot="${all.findIndex((a) => a.src === im.src)}">${pic(im, "(max-width: 560px) 92vw, 380px", true)}</button>`).join("")}</div>
+        ${many ? `<button class="cust-nav cust-prev" aria-label="Previous photo">${arrow("M15 18l-6-6 6-6")}</button><button class="cust-nav cust-next" aria-label="Next photo">${arrow("M9 6l6 6-6 6")}</button><span class="cust-count">1 / ${c.images.length}</span>` : ""}
+      </div>
+      <div class="cust-foot"><b>${esc(c.name)}</b>${many ? `<span class="cust-dots">${c.images.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</span>` : ""}</div>
+    </article>`;
+  }).join("");
+  document.querySelectorAll(".cust").forEach((card) => {
+    const sl = card.querySelector(".cust-slides"), n = sl.children.length;
+    const cur = () => Math.round(sl.scrollLeft / (sl.clientWidth || 1));
+    const go = (i) => sl.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * sl.clientWidth });
+    const sync = () => {
+      const i = cur();
+      const cnt = card.querySelector(".cust-count"); if (cnt) cnt.textContent = `${i + 1} / ${n}`;
+      card.querySelectorAll(".cust-dots i").forEach((d, k) => d.classList.toggle("on", k === i));
+      const p = card.querySelector(".cust-prev"), x = card.querySelector(".cust-next");
+      if (p) { p.disabled = i === 0; x.disabled = i === n - 1; }
+    };
+    sl.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    card.querySelector(".cust-prev")?.addEventListener("click", () => go(cur() - 1));
+    card.querySelector(".cust-next")?.addEventListener("click", () => go(cur() + 1));
+    sl.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(cur() + 1); if (e.key === "ArrowLeft") go(cur() - 1); });
+    sync();
+  });
+  if (!custShots.length) $("customers").hidden = true;
+  /* Phone top strip: our own real bag photos only (customer bags have their own section) */
+  const strip = shots;
+  $("heroShots").innerHTML = strip.map((im, i) =>
+    `<button class="hs" data-shot="${all.findIndex((a) => a.src === im.src)}" aria-label="${esc(im.alt)}">${pic(im, "(max-width: 860px) 66vw, 1px", true)}<span>${esc(im.label)}</span></button>`).join("");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-shot]"); if (!b) return;
+    const im = all[+b.dataset.shot]; if (!im) return;
     $("zoomImg").src = im.src; $("zoomImg").alt = im.alt;
     $("zoom").showModal();
   });
